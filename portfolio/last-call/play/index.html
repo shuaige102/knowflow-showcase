@@ -3,37 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="开着奔驰 AMG ONE 从 A7 航站楼漂移到灯塔码头。打开即玩的桌面键盘赛车游戏。">
   <meta name="theme-color" content="#eff2eb">
   <link rel="icon" href="data:,">
   <title>末班登机 · LAST CALL</title>
-  <link rel="stylesheet" href="game/style.css">
-  <script defer src="game/three.min.js"></script>
-  <script defer src="game/vista-image.js"></script>
-  <script defer src="game/rainridge/src/driving.js"></script>
-  <script defer src="game/sim.js"></script>
-  <script defer src="game/apron-architecture.js"></script>
-  <script defer src="game/outdoors.js"></script>
-  <script defer src="game/campaign-scene.js"></script>
-  <script defer src="game/terminal.js"></script>
-  <script defer src="game/fleet.js"></script>
-  <script defer src="game/coachwork.js"></script>
-  <script defer src="game/car-FXX.js"></script>
-  <script defer src="game/car-ONE.js"></script>
-  <script defer src="game/car-WR.js"></script>
-  <script defer src="game/boost-art.js"></script>
-  <script defer src="game/boost-debris.js"></script>
-  <script defer src="game/drive-wake.js"></script>
-  <script defer src="game/boost-signatures.js"></script>
-  <script defer src="game/boost-arc.js"></script>
-  <script defer src="game/boost-volume.js"></script>
-  <script defer src="game/collector-rig.js"></script>
-  <script defer src="game/garage-ui.js"></script>
-  <script defer src="game/suitcase.js"></script>
-  <script defer src="game/card-studio.js"></script>
-  <script defer src="game/view.js"></script>
-  <script defer src="game/audio.js"></script>
-  <script defer src="game/ridge-world.js"></script>
-  <script defer src="game/main.js"></script>
+  <link rel="stylesheet" href="game/style.css?v=dad0f119325f">
+  <script defer src="game/three.min.js?v=170c6789f432"></script>
+  <script defer src="game/vista-image.js?v=9bb9b809260f"></script>
+  <script defer src="game/rainridge/src/driving.js?v=a1bdd409c32c"></script>
+  <script defer src="game/sim.js?v=9c3022cd4527"></script>
+  <script defer src="game/apron-architecture.js?v=efa763e918a7"></script>
+  <script defer src="game/outdoors.js?v=fe14fa1ee41d"></script>
+  <script defer src="game/campaign-scene.js?v=7b3ce1d27837"></script>
+  <script defer src="game/terminal.js?v=55ca8cb02917"></script>
+  <script defer src="game/fleet.js?v=38ca5c1eadd8"></script>
+  <script defer src="game/chassis-details.js?v=2c425687b692"></script>
+  <script defer src="game/coachwork.js?v=73987c06ea84"></script>
+  <script defer src="game/car-FXX.js?v=b29175bfa66c"></script>
+  <script defer src="game/car-ONE.js?v=40b25b244f9d"></script>
+  <script defer src="game/car-WR.js?v=73a482b67b1e"></script>
+  <script defer src="game/boost-art.js?v=927766cacfa1"></script>
+  <script defer src="game/boost-debris.js?v=95bc08df6045"></script>
+  <script defer src="game/drive-wake.js?v=49eb9ccca3ba"></script>
+  <script defer src="game/boost-signatures.js?v=76a24782885f"></script>
+  <script defer src="game/boost-arc.js?v=fe6fa34fab9a"></script>
+  <script defer src="game/boost-volume.js?v=ed58d8abd20e"></script>
+  <script defer src="game/collector-rig.js?v=22349f58b074"></script>
+  <script defer src="game/garage-ui.js?v=50ca431b0463"></script>
+  <script defer src="game/suitcase.js?v=2bcf9fd9a999"></script>
+  <script defer src="game/card-studio.js?v=6183f11f0ec2"></script>
+  <script defer src="game/view.js?v=143e42708661"></script>
+  <script defer src="game/audio.js?v=ca4092065125"></script>
+  <script defer src="game/ridge-world.js?v=a80896f7fc66"></script>
+  <script defer src="game/main.js?v=f8e1846bf2e6"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const save = window.LastCallFleet.createGarage().load();
+      const car = window.LastCallBodies[save.equipped];
+      if (car) {
+        const hint = document.createElement("link");
+        hint.rel = "preload"; hint.as = "image"; hint.href = car.tex;
+        document.head.append(hint);
+      }
+    }, {once:true});
+  </script>
 </head>
 <body data-mode="home">
   <img id="vista-atlas" hidden alt="">
@@ -58,14 +71,14 @@
       </header>
       <div class="hero-copy">
         <div class="gate-tag"><label for="course">选择路线</label><select id="course">
-          <optgroup label="闯关模式" id="stage-options"></optgroup>
           <optgroup label="自由驾驶">
-          <option value="tour">海岸联程 · 三张地图</option><option value="a7">A7 航站楼 · 单图</option>
+          <option value="tour" selected>海岸联程 · 三张地图</option><option value="a7">A7 航站楼 · 单图</option>
           <option value="apron">夕照机坪 · 单图</option><option value="coast">海湾公路 · 单图</option>
-          <option value="rainridge">雨岭山路 · 无尽</option>
           </optgroup>
+          <optgroup label="无尽驾驶"><option value="rainridge">雨岭山路 · 无尽</option></optgroup>
+          <optgroup label="闯关模式" id="stage-options"></optgroup>
         </select></div>
-        <div id="ridge-choices" hidden><label for="ridge-variant">山路玩法</label><select id="ridge-variant"><option value="stage">赛段竞速</option><option value="cruise">自由巡航</option></select></div>
+        <div id="ridge-choices" hidden><label for="ridge-variant">无尽玩法</label><select id="ridge-variant"><option value="stage">赛段竞速</option><option value="cruise">自由巡航</option></select></div>
         <h1 id="game-title"><span class="wordmark" lang="en">LAST<br>CALL<span class="title-dot">.</span></span><span class="cn-title">末班登机</span></h1>
         <div id="career-progress" hidden><div id="career-caption"></div><div id="career-line" aria-hidden="true"></div></div>
         <p id="course-copy"></p>
@@ -79,14 +92,20 @@
         <div class="ticket-map" aria-hidden="true"><canvas id="route-strip" width="330" height="46"></canvas></div>
       </footer>
     </section>
-    <section id="ridge-session" hidden aria-label="雨岭无尽山路"><div id="ridge-loading"><span role="status">正在铺设山路…</span><button class="secondary" id="ridge-cancel">返回航站楼</button></div></section>
+    <section id="ridge-session" hidden aria-label="无尽驾驶"><div id="ridge-loading"><span role="status">正在铺设山路…</span><button class="secondary" id="ridge-cancel">返回航站楼</button></div></section>
     <section id="inspection" hidden aria-label="赛车车库">
       <aside class="garage-panel">
         <div class="garage-head"><button id="inspect-back" class="garage-back">‹ 返回航站楼</button><span id="collection-count"></span></div>
         <h2>我的车库</h2>
         <button id="wheel-open" class="garage-pass"><span>拆赛车卡包</span><b id="garage-tickets"></b></button>
+        <button id="garage-claim" class="text-button" hidden>旧版开局礼尚未领过？补领 100 张券</button>
         <div id="collection" aria-label="全部赛车"></div>
-        <p id="garage-storage" hidden>当前浏览器仅在本次会话保存车库。</p>
+        <details class="garage-files"><summary>车库存档</summary>
+          <button type="button" id="garage-export">备份车库</button><button type="button" id="garage-import">恢复车库</button>
+          <input type="file" id="garage-file" accept="application/json,.json" hidden>
+          <p id="garage-file-status" role="status"></p>
+        </details>
+        <p id="garage-storage" hidden>浏览器暂时无法保存车库。可以在「车库存档」中备份本次进度。</p>
       </aside>
       <div class="garage-car-info"><span id="inspect-code"></span><h3 id="inspect-name"></h3><p id="inspect-type"></p>
         <p id="inspect-tune"></p>
@@ -116,7 +135,7 @@
         <div class="wheel-body"><div role="status" aria-live="polite"><h3 id="prize-title">赛车收藏包</h3><p id="prize-copy"></p></div>
           <div class="wheel-actions"><button id="wheel-draw" class="primary">单抽 · 1 券</button><button id="wheel-ten" class="secondary">十连 · 10 券</button><button id="wheel-skip" class="secondary" hidden>跳过动画</button><button id="prize-drive" class="primary" hidden>换上并发车</button></div>
           <div id="pack-results" aria-label="本次抽到的赛车" hidden></div>
-          <details id="wheel-rules"><summary>奖池概率与赚券方式</summary><p id="odds"></p><p>新车库送 12 张券，老车库一次补 11 张。限时赛成功完赛得 4 张，雨岭手动驾驶每过一个检查点得 2 张。每抽独立结算，连续两辆重复后下一辆必得新车。十连途中集齐车库会提前结束，只消耗实际开出的张数。</p></details>
+          <details id="wheel-rules"><summary>奖池概率与赚券方式</summary><p id="odds"></p><p>建档即得奔驰 AMG ONE 和 100 张抽车券，奔驰直接出战。老车库也会收到奔驰，漏发的开局券可补领一次。限时赛成功完赛得 4 张，无尽模式手动驾驶每过一个检查点得 2 张。连续两辆重复后下一辆必得新车。十连途中集齐车库会提前结束，只消耗实际开出的张数。</p></details>
           <button id="pack-history" class="text-button" hidden>查看上次开包</button>
         </div>
       </div>
@@ -163,6 +182,7 @@
       </div><p>按住 W 加速，弯前用 S 收速。入弯按方向和空格漂移，听到提示音或看到「小喷蓄满」，松空格的同时点 E，带着方向也能喷。也可松空格后重新点油门。直道按住 W 和 Shift 喷氮气，松开 Shift 即停。</p><p>左下路况图显示前方 60 米。三角是锥桶，方块是行李箱，横向移动的金色长条是拖车。</p>
       <p>闯关模式共有六关。第一关只需限时抵达，随后要从青色双桩之间穿过，抵达终点前凑够本关灯门数。看左下路况图提前找门。通关后解锁下一关，已通过的关卡可以重跑。</p>
       <p>海岸联程全长 2.04 公里。35 秒内通过 A7 加时 50 秒，到达海湾入口再加 55 秒，车速与能量一路保留。</p>
+      <p><a href="game/CAR-CREDITS.txt" target="_blank" rel="noopener">赛车模型署名</a> · <a href="game/rainridge/NOTICE.txt" target="_blank" rel="noopener">雨岭山路署名</a> · <a href="game/rainridge-source.zip" download>下载山路源码</a></p>
       <button id="help-close" class="primary">明白了</button></div>
     </dialog>
   </main>

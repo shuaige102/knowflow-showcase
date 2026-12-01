@@ -24,6 +24,7 @@
         vertexColors: true, roughness: 0.21, metalness: 0.30, clearcoat: 0.9, clearcoatRoughness: 0.12
       }),
       alloy: new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.26, metalness: 0.62 }),
+      carbon: new T.MeshPhongMaterial({vertexColors:true,specular:0x22262a,shininess:24}),
       glass: new T.MeshPhysicalMaterial({vertexColors:true,roughness:.19,metalness:.26,clearcoat:.48,envMapIntensity:.48}),
       chrome: new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.13, metalness: 0.88 }),
       rubber: new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, metalness: 0.02 }),
@@ -31,7 +32,7 @@
       luminous: new T.MeshBasicMaterial({ vertexColors: true })
     };
     const blue = 0x1555bd;
-    const graphite = 0x28343b, aluminum = 0xc8d4d4, amber = 0xf9ad44;
+    const graphite = 0x28343b, aluminum = 0xc8d4d4;
     const cube = new T.BoxGeometry(1, 1, 1);
     const cylinder = new T.CylinderGeometry(1, 1, 1, 18);
     const sphere = new T.SphereGeometry(1, 10, 8);
@@ -169,6 +170,12 @@
       frame.rod("rubber",0x172931,lip,mouth.toArray(),.056);
       frame.rod("alloy",0x9fadaf,[side*.22,.63,.20],[side*.49,.36,.59],.025);
       frame.rod("enamel",0xae382c,[side*.33,.39,.57],[side*.58,.52,.46],.020);
+      // Finned drive housings and braided power leads below the upright shell.
+      frame.rounded("alloy",0x43505b,[side*.384,.465,.075],[.119,.18,.29],.034);
+      for(let i=0;i<6;i++)frame.rounded("alloy",i%2?0x737f82:0x8b9694,
+        [side*.414,.48,-.041+i*.043],[.105,.187,.013],.006);
+      frame.rod("rubber",0x282e31,[side*.414,.513,.205],[side*.48,.60,.29],.017);
+      frame.rod("alloy",0xb49368,[side*.46,.583,.271],[side*.485,.610,.302],.021);
     }
     frame.rod("alloy", 0xc5d1d1, [-.4,.44,.78], [.4,.44,.78], .026);
     frame.rod("alloy",graphite,[-.35,.30,.62],[.35,.47,.67],.02);
@@ -289,6 +296,12 @@
       shell.rounded("alloy",0x596a74,[-.516,y+.018,0],[.012,.054,.078],.005);
       for(const z of [-.099,.099])shell.add(sphere,"chrome",0xd5d9d3,[-.477,y,z],vec(.008,.013,.013));
     }
+    shell.rounded("rubber",0x1e2d38,[-.489,1.105,0],[.030,.22,.146],.014);
+    for(let i=0;i<3;i++){
+      const y=1.046+i*.055;
+      shell.rod("alloy",0x899699,[-.512,y,-.046],[-.512,y,.046],.021);
+      for(let j=-1;j<=1;j++)shell.rod("rubber",0x27343d,[-.513,y,j*.023],[-.513,y,j*.023+.004],.022);
+    }
     shell.finish(upright);
 
     function printedTag() {
@@ -325,20 +338,22 @@
     return printedTag();
     }
     const tag=!model || model.id==="A7"?attachCase():null;
-    const collectorWheels=collector?window.mountCollectorBody(T,collector,body,group):null;
+    const collectorWheels=collector?window.mountCollectorBody(T,collector,body,group,batch):null;
     if(!tag && !collector)window.buildCoachwork(model,T,body,batch());
 
     // One wheel is detailed once; four instance matrices animate it without duplicating draw calls.
+    const roadTyre=!!profile && !["R5","B4","S8","C4"].includes(modelId);
+    const rimRadius=roadTyre ? .224 : .174;
     function makeWheelMeshes(){
     const wheel = batch();
-    function wheelCylinder(kind, color, x, radius, thickness) {
-      wheel.rod(kind, color, [x-thickness/2,0,0], [x+thickness/2,0,0], radius);
-    }
     function radialProfile(kind,color,profile) {
       const lathe=new T.LatheGeometry(profile.map(([axial,r])=>new T.Vector2(r,axial)),38);
       wheel.add(lathe,kind,color,[0,0,0],unit,[0,0,-Math.PI/2]);
     }
-    radialProfile("rubber",0x202628,[
+    radialProfile("rubber",0x202628,roadTyre ? [
+      [-.125,.218],[-.149,.225],[-.154,.246],[-.145,.272],[-.123,.296],[-.082,.310],
+      [.082,.310],[.123,.296],[.145,.272],[.154,.246],[.149,.225],[.125,.218]
+    ] : [
       [-.121,.158],[-.151,.190],[-.158,.228],[-.150,.264],[-.125,.293],
       [-.084,.309],[-.030,.311],[.030,.311],[.084,.309],[.125,.293],
       [.150,.264],[.158,.228],[.152,.201],[.126,.160]
@@ -368,47 +383,25 @@
       const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(vertices,3));
       g.computeVertexNormals();return g;
     }
-    const slick=profile && !["R5","B4","S8","C4"].includes(modelId);
-    if(slick)radialProfile("rubber",0x272d30,[[-.12,.295],[-.087,.328],[-.044,.332],
+    if(roadTyre)radialProfile("rubber",0x272d30,[[-.12,.295],[-.087,.328],[-.044,.332],
       [-.04,.324],[-.031,.332],[.035,.332],[.039,.324],[.047,.332],[.09,.328],[.12,.295]]);
-    for (let i=0;!slick && i<24;i++) {
+    for (let i=0;!roadTyre && i<24;i++) {
       for (const side of [-1,1]) {
         const t=i*Math.PI/12+(side>0 ? .075 : 0);
         wheel.add(treadBlock(t,side),"rubber",i%3===0 ? 0x343a39 : 0x2c3131,[0,0,0]);
       }
     }
-    for (const radius of [.182,.22,.25]) {
+    for (const radius of roadTyre?[.232,.251]:[.182,.22,.25]) {
       wheel.add(new T.TorusGeometry(radius,.003,5,36),"rubber",0x414442,
         [.153,0,0],unit,[0,Math.PI/2,0]);
     }
-    radialProfile("chrome",0xd5dcda,[[-.133,.163],[-.118,.169],[.123,.171],[.153,.177],[.167,.166],[.146,.147],[.086,.141]]);
-    const sportRim=slick?1.29:1;
-    if(slick){
-      radialProfile("alloy",0x687780,[[.153,.171],[.16,.218],[.176,.224],[.183,.210],[.158,.193]]);
-      wheelCylinder("alloy",0x52636a,.145,.194,.018);
-      wheel.box("enamel",model.trim,[.158,.135,0],[.023,.075,.077]);
-    }
-    wheelCylinder("alloy",0x485661,.077,.126,.022);
-    wheelCylinder("alloy",0xa1a9a3,.095,.114,.012);
-    for (let i=0;i<14;i++) {
-      const t=i/14*Math.PI*2;
-      wheel.add(sphere,"rubber",graphite,[.103,.096*Math.cos(t),.096*Math.sin(t)],vec(.002,.006,.006));
-    }
-    const spokes=profile?.spokes || 5;
-    for (let i=0;i<spokes;i++) {
-      const t = i*Math.PI*2/spokes;
-      for (const fork of [-1,1]) {
-        wheel.rod("chrome",model?.id==="S8"?0xf4bb52:aluminum,[slick?.185:.147,.044*Math.cos(t),.044*Math.sin(t)],
-          [slick?.177:.150,sportRim*.151*Math.cos(t+fork*.19),sportRim*.151*Math.sin(t+fork*.19)],slick?.017:.013);
-      }
-      wheel.add(cylinder,"alloy",0xf1ead4,[.174,.039*Math.cos(t),.039*Math.sin(t)],vec(.009,.012,.009),[0,0,-Math.PI/2]);
-    }
-    wheelCylinder("alloy",0xaeb9b9,.148,.058,.034);
-    wheelCylinder("enamel",amber,.172,.030,.019);
-    wheelCylinder("chrome",aluminum,.183,.016,.007);
+    LastCallHardware.forging(T,wheel,modelId,rimRadius,.158);
     return wheel.finish(group,4);
     }
     const wheelMeshes=collector?[]:makeWheelMeshes();
+    const brakes=batch();
+    if(!collector)LastCallHardware.caliper(T,brakes,modelId,rimRadius,.158);
+    const brakeMeshes=collector?[]:brakes.finish(group,4);
     const dummy = new T.Object3D();
     const track=profile?.track ?? .637, axle=profile?.axle ?? .52, radius=profile?.radius ?? .334;
     const wheelPositions = collector?collector.pivots.map(([x,y,z])=>[x,z]):[[-track,-axle],[track,-axle],[-track,axle],[track,axle]];
@@ -539,6 +532,8 @@
         dummy.scale.setScalar(radius/.334);
         const steerAngle=z<0 ? -steer*.36 : 0;
         const camber=side*(mirror ? -1 : 1)*(.018+load*.025);
+        dummy.rotation.set(0,(mirror ? Math.PI : 0)+steerAngle,camber,"YZX");dummy.updateMatrix();
+        for(const mesh of brakeMeshes)mesh.setMatrixAt(i,dummy.matrix);
         dummy.rotation.set(mirror ? -wheelAngle : wheelAngle,(mirror ? Math.PI : 0)+steerAngle,camber,"YZX");
         dummy.updateMatrix();
         tyreMatrix.makeScale(1,tyreHeight,1).multiply(dummy.matrix);
@@ -552,7 +547,7 @@
         shockDummy.updateMatrix();
         for (const mesh of shockMeshes) mesh.setMatrixAt(i,shockDummy.matrix);
       }
-      for (const meshes of [wheelMeshes,shockMeshes]) for (const mesh of meshes) mesh.instanceMatrix.needsUpdate=true;
+      for (const meshes of [wheelMeshes,brakeMeshes,shockMeshes]) for (const mesh of meshes) mesh.instanceMatrix.needsUpdate=true;
       signature?.(state,elapsed);
       previousHit=hit; previousSpeed=speed; previousS=distance; previousTime=hasClock ? state.time : null;
     }

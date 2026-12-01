@@ -15,7 +15,7 @@ window.setupGarage=function(store,{preview,drive,sound,activate}){
   }
   for(const car of [...cars.slice(-3),...cars.slice(0,-3)]){
     const row=part("button","fleet-row"),label=part("span");
-    label.append(part("small","",car.id+" · "+car.tier),part("b","",car.name));
+    label.append(part("small","",car.id+" · "+(car.id===LastCallFleet.starterCar?"建档赠礼":car.tier)),part("b","",car.name));
     row.dataset.id=car.id;row.append(thumb(car),label,part("em"));
     row.onclick=()=>select(car.id);list.append(row);
   }
@@ -24,8 +24,9 @@ window.setupGarage=function(store,{preview,drive,sound,activate}){
   }
   function refresh(){
     const s=store.load(),full=s.owned.length===cars.length,car=find(selected);
-    $("home-tickets").textContent=full?"已集齐":s.tickets+" 张券";
-    $("garage-tickets").textContent=full?"已集齐":s.tickets+" 张券";
+    $("home-tickets").textContent=s.tickets+" 张券";
+    $("garage-tickets").textContent=s.tickets+" 张券";
+    $("garage-claim").hidden=s.welcome100;
     $("collection-count").textContent="已收藏 "+s.owned.length+" / "+cars.length;
     $("garage-storage").hidden=!store.temporary;
     for(const row of list.children){
@@ -33,7 +34,7 @@ window.setupGarage=function(store,{preview,drive,sound,activate}){
       row.setAttribute("aria-pressed",String(id===selected));
       row.lastChild.textContent=id===s.equipped?"出战中":s.owned.includes(id)?"已收藏":"待收藏";
     }
-    $("inspect-code").textContent=car.id+"  /  "+car.tier;
+    $("inspect-code").textContent=car.id+"  /  "+car.tier+(car.id===LastCallFleet.starterCar?"  ·  建档赠礼":"");
     $("inspect-name").textContent=car.name;$("inspect-type").textContent=car.type;
     const t=car.tune;
     $("inspect-tune").textContent=car.role+"　·　平路极速 "+Math.round(40.5*t.top*3.6)+" km/h　·　满氮 "+(98*t.endurance/28).toFixed(1)+" 秒";
@@ -61,7 +62,7 @@ window.setupGarage=function(store,{preview,drive,sound,activate}){
     if(phase==="idle"){
       $("prize-title").textContent=full?"车库已集齐":s.duplicates===2?"这包必得新车":"撕开赛车卡包";
       $("prize-copy").textContent=full?"回车库挑选座驾，带它上赛道。":
-        !s.tickets?"限时赛完赛得 4 张券，雨岭手动通过检查点得 2 张。":
+        !s.tickets?"限时赛完赛得 4 张券，无尽模式手动通过检查点得 2 张。":
         "横向撕开封边可单抽，也可以一次拆十包。";
     }
   }
@@ -245,7 +246,24 @@ window.setupGarage=function(store,{preview,drive,sound,activate}){
     studio?.dispose();studio=null;resetPack();phase="idle";
   });
   window.addEventListener("resize",()=>{if(wheel.open && phase==="won")studio?.pose(0,0);});
-  window.addEventListener("storage",e=>{if(e.key===LastCallFleet.storageKey)refresh();});
+  $("garage-claim").onclick=()=>store.claimWelcome();
+  $("garage-export").onclick=()=>{
+    const text=JSON.stringify({game:"last-call",garage:store.load()},null,2);
+    const url=URL.createObjectURL(new Blob([text],{type:"application/json"}));
+    const link=document.createElement("a");link.href=url;link.download="末班登机-车库存档.json";link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  $("garage-import").onclick=()=>$("garage-file").click();
+  $("garage-file").onchange=async e=>{
+    const file=e.target.files[0];if(!file)return;
+    try{
+      if(file.size>32768)throw Error("文件过大");
+      const count=await store.restore(JSON.parse(await file.text()));
+      select(store.load().equipped);$("garage-file-status").textContent="已恢复，共收藏 "+count+" 辆。";
+    }catch(_){$("garage-file-status").textContent="读取失败，请选择《末班登机》导出的车库 JSON 文件。";}
+    e.target.value="";
+  };
+  window.addEventListener("storage",e=>{if(e.key===LastCallFleet.storageKey || e.key===LastCallFleet.backupKey)refresh();});
   $("inspect-equip").onclick=()=>store.equip(selected);
   $("inspect-start").onclick=async()=>{await store.equip(selected);drive();};
   $("prize-drive").onclick=async()=>{

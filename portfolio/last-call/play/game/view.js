@@ -138,7 +138,7 @@
     source.dispose(); filter.dispose();
     return env;
   }
-  function create3D(host) {
+  function create3D(host, modelId) {
     const renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, powerPreference:"high-performance"});
     renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -218,7 +218,7 @@
     sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.015;sun.shadow.bias=-.0003;
     sun.position.set(24,35,-12); scene.add(sun,sun.target);
     const terminal = buildTerminal(scene, route, obstacles,{atlas:{value:vistaTexture},ready:vistaReady});
-    let modelId="A7", vehicle = buildSuitcase(); scene.add(vehicle.group);
+    let vehicle = buildSuitcase(modelId); scene.add(vehicle.group);
     function lightVehicle(rig){
       rig.group.traverse(node=>{
         const mat=node.material;
@@ -266,6 +266,18 @@
     const makeWake=id=>RaceWake.create(THREE,window.LastCallFleet.find(id));
     let wake=makeWake(modelId),lightExhaust=ApronWorks.exhaustFor(modelId);
     scene.add(wake.mesh);
+    let gridPrepared=false;
+    function prepareGrid(car){
+      if(gridPrepared || !renderer.extensions.has("KHR_parallel_shader_compile"))return;
+      gridPrepared=true;
+      terminal.update(car);
+      // Compile only the opening sector. Borrow the renderables for traversal
+      // without moving them out of the live scene or uploading distant sectors.
+      const opening=new THREE.Group();
+      scene.traverseVisible(node=>{if(node.material)opening.children.push(node);});
+      if(mirror && car.s<554)mirror.prepare(opening,camera);
+      renderer.compile(opening,camera,scene);
+    }
     function setVehicle(id){
       if(id===modelId)return;
       const next=buildSuitcase(id);
@@ -329,12 +341,15 @@
       const yaw=pathAngle-.98*place-.85*finish;
       const boostCamera=reduced?0:car.boost>0?1:car.miniBoost>0?.38:0;
       const kick=reduced?0:impulse(car.time,car.boost>0,car.miniBoost>0);
-      const distance=3.95 + speedRatio*.32 + Math.abs(car.slipAngle)*.32 + boostCamera*.36 + kick*.39 + 2.65*finish;
+      const suitcase = modelId === "A7";
+      const chaseDistance = suitcase ? 7.2 : 5.9;
+      const chaseHeight = suitcase ? 3.05 : 2.45;
+      const distance=chaseDistance + speedRatio*.32 + Math.abs(car.slipAngle)*.32 + boostCamera*.36 + kick*.39 + 2.65*finish;
       const shoulder=reduced?0:Math.sin(car.slipAngle)*.34*(1-place)*(1-finish);
-      desired.set(wx-Math.sin(yaw)*distance+shoulder,1.55+.19*speedRatio+.11*boostCamera-.27*place+.10*finish,-s+Math.cos(yaw)*distance);
-      const lookAhead=(3.0+speedRatio*1.2-.90*boostCamera)*(1-place)*(1-finish);
+      desired.set(wx-Math.sin(yaw)*distance+shoulder,chaseHeight+.19*speedRatio+.11*boostCamera-.27*place+.10*finish,-s+Math.cos(yaw)*distance);
+      const lookAhead=(7.5+speedRatio*1.2-.90*boostCamera)*(1-place)*(1-finish);
       target.set(wx+(route.center(s+lookAhead)-route.center(s))*.78+Math.sin(car.travelHeading)*.4,
-        .35-.12*boostCamera+.56*Math.max(place,finish),-s-lookAhead);
+        .70-.12*boostCamera+.36*Math.max(place,finish),-s-lookAhead);
       if(inspecting){
         const angle=shot.inspect,dist=w>700?5.55:Math.max(5.6,5.4*h/w);
         desired.set(wx+Math.sin(angle)*dist,1.42,-s+Math.cos(angle)*dist);
@@ -391,7 +406,7 @@
         speedExposure(boostCamera*(.45+.55*speedRatio)+kick*.45,car.slipAngle);
       }
     }
-    return {draw,setVehicle, reset(){snap = true;marks.reset();mist.reset();wake.reset();vehicle.reset?.();}, environment, renderer};
+    return {draw,setVehicle,prepareGrid, reset(){snap = true;marks.reset();mist.reset();wake.reset();vehicle.reset?.();}, environment, renderer};
   }
 
   // Sample the already rendered sRGB back buffer. Only scenery at the screen edges
@@ -468,7 +483,12 @@
       ].join('\n'));
     };
     floor.material.needsUpdate = true;
-    return {draw(camera,focus,dt,force,lowResolution) {
+    return {prepare(objects,camera) {
+      const prior=renderer.getRenderTarget();
+      renderer.setRenderTarget(reflection);
+      try {renderer.compile(objects,camera,scene);}
+      finally {renderer.setRenderTarget(prior);}
+    },draw(camera,focus,dt,force,lowResolution) {
       elapsed+=dt;
       if(!force && elapsed<1/(lowResolution?12:24))return;
       elapsed=0;
@@ -502,7 +522,8 @@
       boostLens?.(car,window.LastCallFleet?.find(car.modelId),Number.isFinite(shot.inspect)||shot.arrival>0);
       const w = host.clientWidth, h = host.clientHeight;
       if(canvas.width!==w || canvas.height!==h) { canvas.width=w; canvas.height=h; }
-      const focal = h*(shot.mounted?.72:.82), horizon = h*.43, eye = shot.mounted?1.81:2.85, carZ = car.s+(shot.mounted?.54:-5.7);
+      const chaseDistance = car.modelId === "A7" ? 7.2 : 5.9;
+      const focal = h*(shot.mounted?.72:.82), horizon = h*.43, eye = shot.mounted?1.81:2.85, carZ = car.s+(shot.mounted?.54:-chaseDistance);
       const camX = route.center(car.s)+car.x;
       function project(s, x, y) {
         const depth = Math.max(.28,s-carZ);
@@ -624,7 +645,7 @@
       }
       const inspecting=Number.isFinite(shot.inspect);
       if(shot.mounted && !inspecting)return;
-      const scale=inspecting?h*.32:focal/5.7, cx=w*(inspecting?.66:.5), bottom=inspecting?h*.83:horizon+focal*eye/5.7;
+      const scale=inspecting?h*.32:focal/chaseDistance, cx=w*(inspecting?.66:.5), bottom=inspecting?h*.83:horizon+focal*eye/chaseDistance;
       ctx.save();ctx.translate(cx,bottom);ctx.scale(scale,scale);
       ctx.fillStyle="#45565170";ctx.beginPath();ctx.ellipse(0,0,1,.21,0,0,Math.PI*2);ctx.fill();
       ctx.rotate(car.slipAngle*.2+car.steerAxis*.018);
@@ -661,8 +682,8 @@
     }
     return {draw,reset(){}};
   }
-  window.createRaceView = function(host){
-    try { return create3D(host); }
+  window.createRaceView = function(host, modelId="A7"){
+    try { return create3D(host,modelId); }
     catch(error) { console.warn("使用兼容绘制模式",error); return createCanvas(host); }
   };
 })();

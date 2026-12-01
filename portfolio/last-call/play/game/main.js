@@ -7,8 +7,9 @@
   const pendingKeys=[];
   const driveCodes = ["KeyW","KeyA","KeyS","KeyD","KeyE","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space","ShiftLeft","ShiftRight"];
   let course=courses.tour,recordKey,splitKey;
-  const ridgeCourse={name:"雨岭山路",code:"rainridge",target:"雨岭山脉",labels:[],
+  const ridgeCourse={name:"雨岭山路",code:"rainridge",endless:true,target:"雨岭山脉",labels:[],
     copy:"沿山路一直开，每 400 米过一道检查门。赛段竞速按用时和走线计分，自由巡航可沿途看风景。"};
+  const endlessKey=field=>"last-call.ridge."+field;
   let ridgeFrame=null;
   const muteKey = "last-call.audio.muted";
   const sessionRecords=new Map();
@@ -31,7 +32,7 @@
     return next<0?stages.length:next;
   }
   let garageUI;
-  const garage=LastCallFleet.createGarage(12+completedCount(),()=>garageUI?.refresh());
+  const garage=LastCallFleet.createGarage(LastCallFleet.welcomeTickets+completedCount(),()=>garageUI?.refresh());
   function updateProgress(){
     const count=completedCount();
     stages.forEach((s,i)=>{
@@ -177,10 +178,15 @@
     if(course.level)id=course.code;
     $("course").value=id;
     document.body.dataset.course=course.theme||id;
-    const mountain=course===ridgeCourse;
+    const mountain=course.endless;
+    if(mountain){
+      const savedVariant=read(endlessKey("variant"));
+      $("ridge-variant").value=savedVariant==="cruise"?"cruise":"stage";
+      window.prepareRainridgeTextures?.();
+    }
     $("ridge-choices").hidden=!mountain;
     $("route-strip").hidden=mountain;
-    $("record-caption").textContent=mountain?"山路最高分":"个人最佳";
+    $("record-caption").textContent=mountain?"路线最高分":"个人最佳";
     const prefix=id==="a7"?"last-call.a7.":"last-call."+course.code+".";
     const version=course===courses.a7?"v3":"v1";
     recordKey=prefix+"best."+version;splitKey=prefix+"splits."+version;
@@ -189,7 +195,7 @@
     $("course-copy").textContent=course.level?objective+course.tip:course.copy;$("destination").textContent=course.target;
     $("distance").textContent=mountain?"无尽":course===courses.tour?"2.04 km":(course.end-course.start)+" m";
     $("panel-route").textContent=course.level?"第 "+course.level+" 关　"+course.name:course.name;
-    $("home-best").textContent=mountain?(Number(read("last-call.ridge.best_score"))||"—"):best===null?"—":timeText(best)+" s";
+    $("home-best").textContent=mountain?(Number(read(endlessKey("best_score")))||"—"):best===null?"—":timeText(best)+" s";
     Array.from($("splits").children).forEach((cell,i)=>cell.querySelector("span").textContent=course.labels[i]||"");
     updateProgress();if(!mountain)drawStrip();
   }
@@ -272,13 +278,14 @@
   }
   function start(){
     if($("help").open)$("help").close();
-    if(course===ridgeCourse){startRidge();return;}
+    if(course.endless){startRidge();return;}
     clearKeys();activateSound();car=fresh(course,garage.load().equipped);countdown=3;lastDisplayedSecond=3;eventUntil=0;eventCopy="";transferUntil=0;
     splits=[];arrival=0;mappedTime=-1;havePreviousPose=false;finishRecord=null;
     change("countdown");$("count-number").textContent="3";
     $("count").querySelector("small").textContent=course.level?(course.required?"穿过 "+course.required+" 道灯门":"入门 · 限时抵达"):"准备发车";
-    if(!view)view=createRaceView($("viewport"));
+    if(!view)view=createRaceView($("viewport"),car.modelId);
     view.setVehicle?.(car.modelId);
+    view.prepareGrid?.(car);
     view.reset();render(0);sound.countdown(false);hud();startLoop();
   }
   function pause(){
@@ -296,38 +303,40 @@
   function home(){
     stopLoop();clearKeys();change("home");
     updateProgress();
-    $("home-best").textContent=course===ridgeCourse?(Number(read("last-call.ridge.best_score"))||"—"):best===null?"—":timeText(best)+" s";$("start").focus({preventScroll:true});
+    $("home-best").textContent=course.endless?(Number(read(endlessKey("best_score")))||"—"):best===null?"—":timeText(best)+" s";$("start").focus({preventScroll:true});
   }
   function closeRidge(){
+    ridgeFrame?.contentWindow?.releaseRaceGraphics?.();
     ridgeFrame?.remove();ridgeFrame=null;$("ridge-session").hidden=true;home();
   }
   function startRidge(){
     stopLoop();clearKeys();change("ridge");
     const session=$("ridge-session"),loading=$("ridge-loading");
-    session.hidden=false;loading.hidden=false;loading.querySelector("span").textContent="正在铺设山路…";
+    const status=loading.querySelector("span");
+    session.hidden=false;loading.hidden=false;status.textContent="正在进入"+course.name+"…";
     const frame=document.createElement("iframe");ridgeFrame=frame;
-    frame.title="雨岭山路 · 行李箱赛车";frame.allow="autoplay";frame.srcdoc=window.rainridgePage;
+    frame.title=course.name+" · 无尽驾驶";frame.allow="autoplay";frame.srcdoc=window.rainridgePage;
     const active=()=>ridgeFrame===frame;
     function save(score,isMuted,variant){
       if(!active())return;
-      if(Number.isFinite(score)&&score>Number(read("last-call.ridge.best_score")))write("last-call.ridge.best_score",String(score));
-      if(variant==="cruise"||variant==="stage"){$("ridge-variant").value=variant;write("last-call.ridge.variant",variant);}
+      if(Number.isFinite(score)&&score>Number(read(endlessKey("best_score"))))write(endlessKey("best_score"),String(score));
+      if(variant==="cruise"||variant==="stage"){$("ridge-variant").value=variant;write(endlessKey("variant"),variant);}
       setMuted(!!isMuted);write(muteKey,isMuted?"1":"0");
     }
-    window.LastCallRidgeHost={variant:$("ridge-variant").value,muted,equipped:garage.load().equipped,
-      bestScore:Number(read("last-call.ridge.best_score"))||0,save,
+    window.LastCallRidgeHost={active,variant:$("ridge-variant").value,muted,equipped:garage.load().equipped,
+      scoreKey:endlessKey("best_score"),bestScore:Number(read(endlessKey("best_score")))||0,save,
+      progress(message){if(active())status.textContent=message;},
       checkpoint(){return active()?garage.award(true):Promise.resolve(0);},
       ready(){if(active()){loading.hidden=true;if(!document.hidden&&document.hasFocus())frame.contentWindow.focus();}},
-      failed(message){if(active()){loading.hidden=false;loading.querySelector("span").textContent=message;}},
+      failed(message){if(active()){loading.hidden=false;status.textContent=message;}},
       exit(...args){if(active()){save(...args);closeRidge();}}};
     session.append(frame);frame.focus();
   }
   $("ridge-cancel").onclick=closeRidge;
-  $("ridge-variant").value=read("last-call.ridge.variant")==="cruise"?"cruise":"stage";
-  $("ridge-variant").onchange=()=>write("last-call.ridge.variant",$("ridge-variant").value);
+  $("ridge-variant").onchange=()=>write(endlessKey("variant"),$("ridge-variant").value);
   function inspect(id){
     clearKeys();car=fresh();arrival=0;inspectAngle=2.40;drag=null;change("inspection");
-    if(!view)view=createRaceView($("viewport"));
+    if(!view)view=createRaceView($("viewport"),LastCallFleet.find(id)?id:garage.load().equipped);
     view.reset();garageUI.open(id);$("inspect-back").focus({preventScroll:true});
   }
   $("inspect-open").onclick=inspect;$("inspect-back").onclick=home;
@@ -549,7 +558,8 @@
     preview(id){if(effectFrame)stopEffectPreview();car.modelId=id;view.setVehicle?.(id);render(0);}
   });
   garage.init();
-  selectCourse(location.hash==="#rainridge"?"rainridge":stages[Math.min(completedCount(),stages.length-1)].code);setMuted(muted);
+  selectCourse(location.hash==="#rainridge"?"rainridge":"tour");setMuted(muted);
+  if(location.hash==="#garage")inspect(garage.load().equipped);
   const showcase=/^#garage\/([A-Z0-9]+)\/fx$/.exec(location.hash);
   if(showcase && LastCallFleet.find(showcase[1])){
     inspect(showcase[1]);inspectAngle=.53;view.reset();render(0);

@@ -67,6 +67,9 @@ body[data-course=summit] #cover{background-image:url(summit.webp)}
 #ridge-choices{display:flex;align-items:center;gap:.7em;margin:9px 0 0;color:#21423e;font-weight:bold}
 #ridge-choices select{font:inherit;color:inherit;background:#f6f4e8;border:1px solid #58736c;border-radius:4px;padding:.25em .5em}
 body[data-course=rainridge] #cover{background-image:url(ridge-cover.webp)}
+body[data-course=rainridge] .ticket{width:fit-content}
+body[data-course=rainridge] .ticket-map{display:none}
+body[data-course=rainridge] .ticket>div:nth-child(3){border-right:0}
 
 #home-tickets{display:inline-block;background:#dcece0;color:#145e54;padding:2px 7px;font-size:12px;margin-left:4px;border-radius:3px}
 #inspection{background:linear-gradient(0deg,#142b32ba,transparent 28%);color:var(--ink)}
@@ -88,6 +91,8 @@ body[data-course=rainridge] #cover{background-image:url(ridge-cover.webp)}
 .fleet-row .fleet-thumb{flex:0 0 clamp(62px,6.8vw,100px)}
 .fleet-tail{background-image:url(fleet-tail.webp)}
 #garage-storage{font-size:12px}
+.garage-files{font-size:14px;margin:5px 0;color:#294d47}.garage-files summary{cursor:pointer}.garage-files button{margin:6px 10px 0 0;padding:4px 9px;color:inherit;background:#eef4eb;border:1px solid #99afa6;border-radius:4px;cursor:pointer}.garage-files p:empty{display:none}
+.garage-files,#garage-claim,#garage-storage{grid-column:1/-1;flex-shrink:0}
 .garage-car-info{position:absolute;bottom:5%;left:clamp(290px,39vw,850px);color:white;text-shadow:0 1px 5px #0d292d}
 .garage-car-info h3{margin:.08em 0 0;font-size:clamp(27px,3.3vw,48px);line-height:1.18}
 .garage-car-info p{margin:4px 0 12px;font-size:15px}

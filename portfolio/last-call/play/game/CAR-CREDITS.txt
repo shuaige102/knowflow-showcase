@@ -16,4 +16,5 @@ All three showcases carry Creative Commons Attribution 4.0 International.
 https://creativecommons.org/licenses/by/4.0/
 Game adaptations use multi-view photography of the credited models, rebuilt geometry,
 projected texture atlases, independent wheel pivots, adjusted studio paint and lighting,
-and original exhaust and drift effects. Artist attribution applies to the source models.
+and original exhaust and drift effects. This edition adds modeled wheel and brake
+assemblies, recessed intake surfaces, aero and exhaust trim. Artist attribution applies to the source models.

@@ -21,6 +21,8 @@
     {id:"WR",name:"劳斯莱斯 MANSORY 魅影",type:"宽体双门轿跑 · 金色流光",tier:"典藏",paint:0x22242b,trim:0xe2bd7a,weight:6}
   ];
   const storageKey="last-call.garage.v1";
+  const backupKey="last-call.garage.backup.v1";
+  const welcomeTickets=100;
   // In-game chassis calibration, relative to the starter kart.
   // Launch force, speed ceiling, corner grip, mini-boost impulse, nitro efficiency.
   const setups={
@@ -74,37 +76,66 @@
     if(exhausts[car.id])car.exhaust=exhausts[car.id];
   }
   const find=id=>cars.find(v=>v.id===id);
-  function createGarage(startingTickets=12,onChange=()=>{}){
-    let memory=null,temporary=false;
-    const initial=()=>({edition:2,tickets:startingTickets,owned:["A7"],equipped:"A7",duplicates:0,lastPack:[]});
-    function load(){
-      let s=memory;
-      if(!temporary){
-        try{s=JSON.parse(root.localStorage.getItem(storageKey)) || memory;}
-        catch(_){s=memory;}
-      }
-      if(!s || !Array.isArray(s.owned))return initial();
-      const owned=cars.filter(v=>v.id==="A7" || s.owned.includes(v.id)).map(v=>v.id);
-      const balance=Number.isSafeInteger(s.tickets)?Math.max(0,s.tickets):0;
-      const welcome=s.edition===2?0:11+2*Math.max(0,Math.min(2,Math.floor(Number(s.checks)||0)));
-      const lastPack=Array.isArray(s.lastPack)?s.lastPack.slice(0,10).filter(v=>v && owned.includes(v.id)).map(v=>({id:v.id,duplicate:!!v.duplicate})):[];
-      return {edition:2,owned,equipped:owned.includes(s.equipped)?s.equipped:"A7",
-        tickets:balance+welcome,lastPack,
-        duplicates:Math.max(0,Math.min(2,Number(s.duplicates)||0)),
-      };
+  const starterCar="ONE";
+  const starterIds=["A7",starterCar];
+  function createGarage(startingTickets=welcomeTickets,onChange=()=>{}){
+    let memory=null,temporary=false,sessionOnly=false,primaryText=null,backupText=null;
+    const initial=()=>({edition:2,welcome100:true,tickets:startingTickets,owned:[...starterIds],equipped:starterCar,duplicates:0,lastPack:[]});
+    const starterOnly=s=>s && s.owned.every(id=>starterIds.includes(id)) && !s.lastPack?.length;
+    const fromMemory=()=>memory?JSON.parse(JSON.stringify(memory)):initial();
+    function parseSave(text){
+      try{
+        const s=JSON.parse(text);
+        if(Array.isArray(s?.owned) && s.owned.includes("A7") && Number.isSafeInteger(s.tickets) && s.tickets>=0)return s;
+      }catch(_){}
+      return null;
     }
-    function transaction(change){
+    function normalize(s,claimed=false){
+      const previous=cars.filter(v=>v.id==="A7" || s.owned.includes(v.id)).map(v=>v.id);
+      const oldCredit=s.edition===2?0:11+2*Math.max(0,Math.min(2,Math.floor(Number(s.checks)||0)));
+      const duplicates=Math.max(0,Math.min(2,Math.floor(Number(s.duplicates)||0)));
+      // The first draw is new. After that, each new car costs at most three draws.
+      // An unmarked wallet below this bound could never have received 100 tickets.
+      const maxDraws=previous.length===1?0:1+3*(previous.length-2)+duplicates;
+      const due=!claimed && s.welcome100===undefined && (s.edition!==2 || s.tickets+maxDraws<welcomeTickets);
+      const owned=cars.filter(v=>previous.includes(v.id)||v.id===starterCar).map(v=>v.id);
+      const lastPack=Array.isArray(s.lastPack)?s.lastPack.slice(0,10).filter(v=>v && owned.includes(v.id)).map(v=>({id:v.id,duplicate:!!v.duplicate})):[];
+      return {edition:2,welcome100:claimed || s.welcome100===true || due,owned,equipped:owned.includes(s.equipped)?s.equipped:"A7",
+        tickets:Math.min(Number.MAX_SAFE_INTEGER,s.tickets+oldCredit+(due?welcomeTickets:0)),lastPack,duplicates};
+    }
+    function load(){
+      if(sessionOnly)return fromMemory();
+      try{
+        primaryText=root.localStorage.getItem(storageKey);backupText=root.localStorage.getItem(backupKey);
+      }catch(_){temporary=true;return fromMemory();}
+      const primary=parseSave(primaryText),backup=parseSave(backupText);
+      temporary=!primary && !backup && (primaryText!==null || backupText!==null);
+      if(!primary && !backup)return fromMemory();
+      const starterReset=starterOnly(primary) && backup && (backup.lastPack?.length ||
+        backup.owned.some(id=>!starterIds.includes(id) || !primary.owned.includes(id))) &&
+        (primary.tickets===startingTickets || primary.tickets===12+startingTickets-welcomeTickets);
+      const s=normalize(starterReset?backup:primary||backup,primary?.welcome100===true || backup?.welcome100===true);
+      if(primary && backup)s.owned=cars.filter(v=>v.id===starterCar||primary.owned.includes(v.id)||backup.owned.includes(v.id)).map(v=>v.id);
+      return s;
+    }
+    function transaction(change,editing=true){
       function commit(){
         const s=load(),result=change(s);
-        try{root.localStorage.setItem(storageKey,JSON.stringify(s));temporary=false;}
-        catch(_){temporary=true;}
+        if(!temporary){
+          const text=JSON.stringify(s);
+          try{if(primaryText!==text)root.localStorage.setItem(storageKey,text);}
+          catch(_){temporary=true;}
+          if(!temporary && backupText!==text){try{root.localStorage.setItem(backupKey,text);}catch(_){}}
+        }
+        if(temporary && editing)sessionOnly=true;
         memory=s;onChange();return result;
       }
       return root.navigator?.locks?root.navigator.locks.request(storageKey,commit):Promise.resolve(commit());
     }
     function pool(s){
       if(s.owned.length===cars.length)return [];
-      return cars.filter(v=>v.weight && (s.duplicates<2 || !s.owned.includes(v.id)));
+      const newOnly=s.duplicates>=2 || starterOnly(s);
+      return cars.filter(v=>v.weight && (!newOnly || !s.owned.includes(v.id)));
     }
     function drawMany(count){return transaction(s=>{
       if((count!==1 && count!==10) || s.tickets<count || s.owned.length===cars.length)return [];
@@ -122,7 +153,21 @@
       return results;
     });}
     return {load,pool,drawMany,get temporary(){return temporary;},
-      init(){return transaction(()=>{});},
+      init(){return transaction(()=>{},false);},
+      claimWelcome(){return transaction(s=>{
+        if(s.welcome100)return 0;
+        s.welcome100=true;s.tickets=Math.min(Number.MAX_SAFE_INTEGER,s.tickets+welcomeTickets);return welcomeTickets;
+      });},
+      restore(file){
+        const record=file?.game==="last-call"?parseSave(JSON.stringify(file.garage)):null;
+        if(!record || !record.owned.every(id=>find(id)))throw Error("请选择《末班登机》的车库存档文件。");
+        return transaction(s=>{
+          const old=normalize(record),fresh=starterOnly(s) && s.tickets===startingTickets;
+          if(fresh)Object.assign(s,old);
+          else s.owned=cars.filter(v=>s.owned.includes(v.id)||old.owned.includes(v.id)).map(v=>v.id);
+          return s.owned.length;
+        });
+      },
       award(checkpoint=false){return transaction(s=>{
         if(s.owned.length===cars.length)return 0;
         const amount=checkpoint?2:4;s.tickets+=amount;return amount;
@@ -131,5 +176,5 @@
       equip(id){return transaction(s=>{if(s.owned.includes(id))s.equipped=id;});}
     };
   }
-  root.LastCallFleet={cars,find,storageKey,createGarage};
+  root.LastCallFleet={cars,find,storageKey,backupKey,welcomeTickets,starterCar,createGarage};
 })(typeof window==="object"?window:globalThis);

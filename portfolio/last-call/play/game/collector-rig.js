@@ -28,7 +28,7 @@
       float attenuation=rear*source.w/(1.+7.*d2);
       return base+tint*attenuation*(.055+.52*lambert+.36*grazing+.8*glint);
     }`;
-  window.mountCollectorBody=function(T,data,body,frame){
+  window.mountCollectorBody=function(T,data,body,frame,batch){
     loadImage(data);
     const texture=new T.Texture(data.image);
     texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=8;
@@ -68,60 +68,51 @@
       shader.fragmentShader=shader.fragmentShader.replace("#include <map_fragment>",
         "diffuseColor*=texture2D(map,lcPA.xy/lcPA.z)*lcBlend.x+texture2D(map,lcPB.xy/lcPB.z)*lcBlend.y+texture2D(map,lcPC.xy/lcPC.z)*lcBlend.z;diffuseColor.rgb=exhaustBounce(lcPoint,normalize(lcNormal),lcLook,diffuseColor.rgb,lcSource,lcTint);");
     };
-    if(!data.meshes)data.meshes=data.groups.map(g=>({
-      pos:Float32Array.from(values(g.p,Int16Array),v=>v/10000),
-      nor:Float32Array.from(values(g.n,Int8Array),v=>v/127),
-      idx:values(g.i,g.wide?Uint32Array:Uint16Array)
-    }));
-    const wheels=[];
+    if(!data.coachMesh){
+      const g=data.groups[0];
+      data.coachMesh={pos:Float32Array.from(values(g.p,Int16Array),v=>v/10000),
+        nor:Float32Array.from(values(g.n,Int8Array),v=>v/127),idx:values(g.i,g.wide?Uint32Array:Uint16Array)};
+    }
+    const wheels=[],axles=new Map();
     const rubber=new T.MeshStandardMaterial({color:0x23262b,roughness:.86,metalness:0});
     const liner=new T.MeshStandardMaterial({color:0x17191c,roughness:.92,metalness:0});
-    const rim=new T.MeshStandardMaterial({map:texture,roughness:.47,metalness:.19});
-    const back=new T.MeshStandardMaterial({color:0x3a3c3e,roughness:.64,metalness:.45});
-    data.meshes.forEach((part,i)=>{
+    {
+      const part=data.coachMesh, cut=LastCallHardware.recess(T,id,part);
       const geo=new T.BufferGeometry();
-      geo.setAttribute("position",new T.BufferAttribute(part.pos,3));
-      geo.setAttribute("normal",new T.BufferAttribute(part.nor,3));
-      const source=i?Float32Array.from(part.pos,(n,j)=>n+data.pivots[i-1][j%3]):part.pos;
-      geo.setAttribute("lcCapture",new T.BufferAttribute(source,3));
-      geo.setIndex(new T.BufferAttribute(part.idx,1));geo.computeBoundingSphere();
-      const mesh=new T.Mesh(geo,i?rim:surface);mesh.castShadow=mesh.receiveShadow=true;
-      mesh.userData.photoOrigin=i?data.pivots[i-1]:[0,0,0];
-      if(i===0)mesh.onBeforeRender=(renderer,scene,camera)=>{
+      geo.setAttribute("position",new T.BufferAttribute(cut.pos,3));
+      geo.setAttribute("normal",new T.BufferAttribute(cut.nor,3));
+      geo.setAttribute("lcCapture",new T.BufferAttribute(part.pos,3));
+      geo.setIndex(new T.BufferAttribute(cut.index,1));geo.computeBoundingSphere();
+      const mesh=new T.Mesh(geo,surface);mesh.castShadow=mesh.receiveShadow=true;
+      mesh.userData.photoOrigin=[0,0,0];
+      mesh.onBeforeRender=(renderer,scene,camera)=>{
         camera.getWorldPosition(eye);frame.worldToLocal(eye);eye.y-=.44;selectView(eye.normalize());
       };
-      if(i===0){mesh.name="Coachwork";body.add(mesh);}
-      else{
-        const hub=new T.Group();hub.name="Wheel "+i;hub.position.fromArray(data.pivots[i-1]);
-        const pivot=data.pivots[i-1],R=pivot[1],side=Math.sign(pivot[0]);
-        // A rear camera sees the bumper in front of part of a wheel. Use the clear
-        // side photograph for the original spinning rim, and close the hidden tyre shoulder.
-        if(!part.rimUV){
-          const sideView=cameras.reduce((best,v)=>side*v.direction.x>side*best.direction.x?v:best);
-          const uv=new Float32Array(source.length/3*2),point=new T.Vector4(),indices=[];
-          for(let n=0;n<uv.length/2;n++){
-            point.set(source[n*3],source[n*3+1],source[n*3+2],1).applyMatrix4(sideView.matrix);
-            uv[2*n]=point.x/point.z;uv[2*n+1]=point.y/point.z;
-          }
-          for(let k=0;k<part.idx.length;k+=3){
-            const a=part.idx[k]*3,b=part.idx[k+1]*3,c=part.idx[k+2]*3;
-            const y=(part.pos[a+1]+part.pos[b+1]+part.pos[c+1])/3,z=(part.pos[a+2]+part.pos[b+2]+part.pos[c+2])/3;
-            if(y*y+z*z<(.87*R)**2)indices.push(part.idx[k],part.idx[k+1],part.idx[k+2]);
-          }
-          part.rimUV=uv;part.rimIndex=new part.idx.constructor(indices);
-        }
-        geo.setAttribute("uv",new T.BufferAttribute(part.rimUV,2));geo.setIndex(new T.BufferAttribute(part.rimIndex,1));
-        const section=[[.79,-.089],[.91,-.097],[.975,-.083],[1,-.060],[1,-.039],[.983,-.035],
-          [1,-.030],[1,.013],[.984,.018],[1,.023],[1,.060],[.974,.081],[.91,.093],[.835,.093],[.81,.081]];
-        const tyreGeo=new T.LatheGeometry(section.map(([r,x])=>new T.Vector2(r*R,x)),56);
-        tyreGeo.rotateZ(-Math.PI/2);
-        const tyre=new T.Mesh(tyreGeo,rubber);tyre.castShadow=tyre.receiveShadow=true;mesh.add(tyre);
-        const barrel=new T.Mesh(new T.CylinderGeometry(R*.835,R*.835,.105,48),back);
-        barrel.rotation.z=Math.PI/2;barrel.position.x=-side*.018;mesh.add(barrel);
-        const well=new T.Mesh(new T.CylinderGeometry(R*1.075,R*1.075,.045,48),liner);
-        well.position.fromArray(pivot);well.position.x-=side*.13;well.rotation.z=Math.PI/2;body.add(well);
-        hub.add(mesh);frame.add(hub);wheels.push({hub,mesh});
+      mesh.name="Coachwork";body.add(mesh);
+      const trim=batch();LastCallHardware.collectorTrim(T,trim,id,part);
+      for(const piece of trim.finish(body))piece.name="Fascia hardware";
+    }
+    data.pivots.forEach((pivot,i)=>{
+      const R=pivot[1],side=Math.sign(pivot[0]),hub=new T.Group(),mesh=new T.Group();
+      const rimRadius=R*(id==="WR"?.82:.81), face=.090;
+      if(!axles.has(R)){
+        const spinning=new T.Group(),upright=new T.Group();
+        const section=[[.80,-.089],[.91,-.097],[.975,-.083],[1,-.060],[1,-.039],[.983,-.035],
+          [1,-.030],[1,.013],[.984,.018],[1,.023],[1,.060],[.974,.081],[.91,.093],[.835,.093],[.80,.081]];
+        const g=new T.LatheGeometry(section.map(([r,x])=>new T.Vector2(r*R,x)),56);
+        g.rotateZ(-Math.PI/2);const tyre=new T.Mesh(g,rubber);tyre.castShadow=tyre.receiveShadow=true;spinning.add(tyre);
+        const rim=batch(),brake=batch();
+        LastCallHardware.forging(T,rim,id,rimRadius,face);rim.finish(spinning);
+        LastCallHardware.caliper(T,brake,id,rimRadius,face);brake.finish(upright);
+        const well=new T.Mesh(new T.CylinderGeometry(R*1.065,R*1.065,.032,48),liner);
+        well.position.x=-.135;well.rotation.z=Math.PI/2;upright.add(well);
+        axles.set(R,{spinning,upright});
       }
+      const kit=axles.get(R),rim=kit.spinning.clone(),brake=kit.upright.clone();
+      rim.name="Forged rim";brake.name="Brake upright";
+      if(side<0){rim.rotation.y=Math.PI;brake.rotation.y=Math.PI;}
+      mesh.add(rim);hub.add(mesh,brake);hub.name="Wheel "+(i+1);hub.position.fromArray(pivot);
+      frame.add(hub);wheels.push({hub,mesh});
     });
     // The thin mirror stalks disappear between neighbouring silhouette samples.
     // Bridge the measured mirror pods to their door mounts with solid carbon struts.
