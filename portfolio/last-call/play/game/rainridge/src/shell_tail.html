@@ -1,0 +1,31 @@
+</script>
+<script>
+  function initializeDesktop() {
+    const start = document.getElementById('startBtn');
+    const settings = document.getElementById('coverSettings');
+    const label = document.getElementById('coverStartText');
+    window.PV.boot();
+    if (!document.body.classList.contains('pause-open')) {
+      label.textContent = '赛道未能加载';
+      const message = document.getElementById('bootError');
+      message.textContent = '请在桌面浏览器中开启图形加速，并使用支持 WebGL2 的显卡重新打开游戏。';
+      message.hidden = false;
+      parent.LastCallRidgeHost.failed(message.textContent);
+      return;
+    }
+    label.textContent = '开始驾驶';
+    start.disabled = settings.disabled = false;
+    start.addEventListener('click', () => document.getElementById('fhResumeBtn').click());
+    settings.addEventListener('click', () => {
+      document.body.classList.remove('launch-cover');
+      document.getElementById('fhResumeBtn').focus();
+    });
+    parent.LastCallRidgeHost.ready();
+    if(!document.hidden && document.hasFocus())start.click();
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    requestAnimationFrame(() => requestAnimationFrame(initializeDesktop));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+/* Hallmark · shape: split studio · genre: editorial · theme: brand · redesign: full · job: choose a work · hero: Poster, a folio and ticket paired with the full two-work index · nav: two native project entries · footer: none (navigation page) · signature: folio and ticket exchange scale · posture: full-palette · axes: flat print / asymmetric / pointer-led · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: the second print must remain readable at thumbnail size. */
+/* Hallmark · hero-review: fix · 4 findings across the three sites · 4 resolved · finish-review: subagent · 2 findings · 2 resolved · gap: none */
+/* Hallmark · dismissed 77 · This index has exactly two destinations. Their films, citations, and driving experience belong to the two project sites. */
+@import url("tokens.css");
+@font-face {font-family:IndexSerif;src:url("fonts/index-serif.woff") format("woff");font-weight:400;font-style:italic;font-display:swap}
+@font-face {font-family:IndexText;src:url("fonts/index-han.woff") format("woff");font-weight:900;font-display:swap}
+@font-face {font-family:IndexText;src:url("fonts/index-text.woff") format("woff");font-weight:500;font-display:swap}
+#work-index {
+  container-type:inline-size; position:relative; isolation:isolate; overflow:clip;
+  background:var(--color-paper); color:var(--color-ink); font:500 var(--text-md)/1.5 var(--font-index);
+  -webkit-font-smoothing:antialiased;
+}
+#work-index *,#work-index *::before,#work-index *::after {box-sizing:border-box}
+#work-index ::selection {background:var(--color-accent);color:var(--color-ink)}
+#work-index {scrollbar-color:var(--color-muted) var(--color-paper);caret-color:var(--color-ink)}
+#work-index .wi-mast,#work-index .wi-shelf {width:min(89%,var(--container));margin-inline:auto}
+#work-index .wi-mast {
+  display:flex;align-items:center;min-height:clamp(4.4rem,7.7cqw,7.5rem);
+  border-bottom:var(--rule-hair) solid var(--color-ink);
+}
+#work-index .wi-mast h1 {
+  display:flex;align-items:center;gap:var(--space-sm);margin:0;color:var(--color-ink);
+  font:500 clamp(1.2rem,1.76cqw,1.8rem)/1.2 var(--font-index);letter-spacing:-.045em;text-wrap:balance;
+}
+#work-index .wi-mark {position:relative;display:inline-flex;align-items:center;width:1.28em;height:1.37em;transform:rotate(-10deg)}
+#work-index .wi-mark::before,#work-index .wi-mark span {
+  content:"";display:block;position:absolute;inset:20% 24% 0 0;background:var(--color-ticket);
+  border:var(--rule-hair) solid var(--color-ink);transform:rotate(-13deg);
+}
+#work-index .wi-mark span {inset:2% 4% 13% 24%;transform:rotate(8deg);background:var(--color-ink-2)}
+#work-index .wi-mark span::after {content:"";position:absolute;top:0;right:18%;height:55%;width:22%;background:var(--color-accent)}
+#work-index .wi-shelf {
+  position:relative;display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);
+  grid-template-rows:1fr 1fr;align-content:center;align-items:stretch;
+  margin-block:clamp(2.2rem,4.8cqw,5.4rem) clamp(3.75rem,7cqw,8rem);
+  min-height:clamp(27.5rem,40.2cqw,42rem);
+}
+#work-index .wi-project {min-width:0;grid-column:1;display:grid;align-content:center}
+#work-index .wi-know {grid-row:1;border-bottom:var(--rule-hair) solid var(--color-rule)}
+#work-index .wi-race {grid-row:2}
+#work-index .wi-entry {display:block;color:inherit;text-decoration:none;outline-offset:var(--space-2xs)}
+#work-index .wi-entry:focus-visible {outline:2px solid var(--color-focus)}
+#work-index .wi-copy {padding-block:var(--space-lg);width:100%}
+#work-index .wi-name {margin:0;color:inherit;width:fit-content;max-width:none;text-wrap:nowrap}
+#work-index .wi-latin {font:italic 400 var(--text-work)/.98 var(--font-outlier);letter-spacing:-.045em}
+#work-index .wi-chinese {font:900 var(--text-race)/1.14 var(--font-han);letter-spacing:-.056em;transform:skewX(-7deg);transform-origin:left bottom}
+#work-index .wi-deck {margin:var(--space-md) 0 0;color:var(--color-muted);font:500 clamp(.9rem,1.3cqw,1.2rem)/1.55 var(--font-index)}
+#work-index .wi-action {
+  display:inline-flex;align-items:center;gap:var(--space-sm);min-height:44px;
+  margin-top:var(--space-xs);font:500 var(--text-sm)/1.3 var(--font-index);white-space:nowrap;
+}
+#work-index .wi-arrow {font:500 1.45em/1 system-ui,sans-serif;transition:transform var(--dur-short) var(--ease-out)}
+#work-index .wi-entry:is(:hover,:focus-visible) .wi-action {text-decoration:underline;text-underline-offset:.3em}
+#work-index .wi-entry:is(:hover,:focus-visible) .wi-arrow {transform:translate(2px,-2px)}
+#work-index .wi-entry:active .wi-arrow {transform:translate(3px,-3px)}
+#work-index .wi-plate {
+  position:absolute;left:47%;top:4%;width:50.5%;height:87%;margin:0;overflow:hidden;isolation:isolate;
+  box-shadow:0 var(--space-xs) var(--space-md) var(--color-sheet-shadow);pointer-events:auto;
+  transform-origin:95% 92%;transition:transform var(--dur-long) var(--ease-out);
+}
+#work-index .wi-book {background:var(--color-ink-2);color:var(--color-accent);border-left:var(--space-xs) double var(--color-rule-dark)}
+#work-index .wi-book::before {content:"";position:absolute;left:6%;top:0;bottom:0;border-left:var(--rule-hair) solid var(--color-rule-dark)}
+#work-index .wi-drive {background:var(--color-ticket);color:var(--color-ink)}
+#work-index .wi-plate .wi-art {
+  position:absolute;inset:auto 1% -1% auto;width:93%;height:89%;max-width:none;display:block;
+  object-fit:contain;transform:translate(var(--follow-x,0px),var(--follow-y,0px));pointer-events:none;
+}
+#work-index .wi-drive .wi-art {inset:12% 5% auto auto;width:97%;height:88%}
+#work-index .wi-inscription {position:absolute;display:flex;align-items:baseline;gap:var(--space-xs);z-index:1;top:6%;left:9%}
+#work-index .wi-inscription strong {font:italic 400 clamp(3rem,7.7cqw,8.5rem)/.93 var(--font-outlier);letter-spacing:-.065em}
+#work-index .wi-inscription span {font:500 clamp(.75rem,1.15cqw,1.1rem)/1.2 var(--font-index)}
+#work-index .wi-imprint {position:absolute;bottom:5%;left:9%;color:var(--color-paper-2);font:500 var(--text-xs)/1 var(--font-index)}
+#work-index .wi-ticket-end {
+  position:absolute;inset:0 0 0 auto;width:8%;border-left:2px dashed var(--color-ticket-rule);
+  display:grid;place-items:center;writing-mode:vertical-rl;font:500 clamp(.8rem,1.35cqw,1.2rem)/1 var(--font-index);letter-spacing:.14em;
+}
+#work-index .wi-drive::before,#work-index .wi-drive::after {
+  content:"";position:absolute;z-index:2;left:92%;width:3%;aspect-ratio:1;background:var(--color-paper);
+  border-radius:50%;transform:translate(-50%,-50%);top:0;
+}
+#work-index .wi-drive::after {top:100%}
+#work-index .wi-book,#work-index[data-featured=race] .wi-drive {z-index:1;transform:rotate(-4deg)}
+#work-index .wi-drive,#work-index[data-featured=race] .wi-book {z-index:2;transform:translate(7%,8%) rotate(7deg) scale(.39)}
+@container (max-width:44rem) {
+  #work-index .wi-mast,#work-index .wi-shelf {width:89%}
+  #work-index .wi-mast {min-height:3.7rem}
+  #work-index .wi-shelf {grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,auto);min-height:0;padding-top:78%;margin-block:var(--space-lg) var(--space-xl)}
+  #work-index .wi-plate {left:6%;top:1.5cqw;width:86%;height:61cqw;transform-origin:95% 92%}
+  #work-index .wi-inscription strong {font-size:clamp(2.75rem,11cqw,4.25rem)}
+  #work-index .wi-imprint {font-size:.68rem}
+  #work-index .wi-copy {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--space-xs);row-gap:var(--space-xs);padding-block:var(--space-md)}
+  #work-index .wi-deck {grid-column:1/-1;grid-row:2;margin:0;font-size:var(--text-sm)}
+  #work-index .wi-action {grid-column:2;grid-row:1;gap:var(--space-2xs);margin:0;font-size:var(--text-xs)}
+  #work-index .wi-latin {font-size:clamp(3rem,12.8cqw,5.75rem)}
+  #work-index .wi-chinese {font-size:clamp(2.1rem,8.7cqw,4rem)}
+}
+@container (max-width:22rem) {
+  #work-index .wi-deck {font-size:var(--text-xs)}
+  #work-index .wi-action {gap:0}
+}
+@media(prefers-reduced-motion:reduce) {
+  #work-index .wi-plate,#work-index .wi-arrow {transition:none}
+  #work-index .wi-plate .wi-art {transform:none}
+}
+
+html,body{margin:0;overflow-x:clip;background:var(--color-paper)}
+body #work-index{min-height:100svh}
+@media(max-width:44rem) and (min-height:40rem) {
+  body #work-index{display:flex;flex-direction:column}
+  body #work-index .wi-shelf{margin-block:auto}
+  body #work-index .wi-copy{padding-block:clamp(var(--space-md),2.8svh,var(--space-lg))}
+}

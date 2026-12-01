@@ -1,0 +1,19 @@
+《末班登机》 Last Call
+
+本片使用《末班登机》游戏实录、为本片创作的配乐和游戏合成音效。
+
+法拉利 FXX-K Evo 与奔驰 AMG ONE 原车型展示由 kevin（ケビン）制作。
+https://sketchfab.com/models/93eb7f07024b468aabd7ad5425a4a3c6
+https://sketchfab.com/models/f43c294909a84c7a9f3981111a5aa506
+
+2020 Rolls-Royce MANSORY Wraith 原车型展示由 BaseOptimal 制作。
+https://sketchfab.com/models/8fac013be1cd4291893adbe225f13779
+
+以上原车型素材采用 Creative Commons Attribution 4.0 International。
+https://creativecommons.org/licenses/by/4.0/
+游戏对模型几何、投影贴图、轮轴、车漆及灯光作了适配，并加入驾驶特效。
+
+雨岭山路基于 MatikaneMeika 的 Hill Pass Trail 和本地《雨岭拉力》改编。
+https://github.com/MatikaneMeika/Hillpasstrail/tree/63077d99438390b6da25b0f223886605cc69d502
+
+英文展示字体使用 The Barlow Project Authors 的 Barlow，采用 SIL Open Font License 1.1。

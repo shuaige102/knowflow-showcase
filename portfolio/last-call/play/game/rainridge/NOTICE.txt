@@ -1,0 +1,7 @@
+雨岭山路使用 Hill Pass Trail（GNU AGPL-3.0-or-later），上游作者 MatikaneMeika。
+https://github.com/MatikaneMeika/Hillpasstrail/tree/63077d99438390b6da25b0f223886605cc69d502
+基于本地《雨岭拉力》的加宽道路、流式地形、赛段规则、驾驶、画面和声音整合。
+2026-11-28 修改包括 A7 行李箱赛车、轮距及碰撞尺寸、车载镜头、出弯小喷、后台声音、入口及返回菜单。
+2026-11-29 将车辆动力学提取到 driving.js，向机场赛道提供同一套驾驶逻辑。
+山路派生源码随完整游戏压缩包提供，位于 game/rainridge/src，构建入口为 game/rainridge/build.py。
+GNU Affero General Public License 文本见同目录 LICENSE。

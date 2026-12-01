@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eff2eb">
+  <link rel="icon" href="data:,">
+  <title>末班登机 · LAST CALL</title>
+  <link rel="stylesheet" href="game/style.css">
+  <script defer src="game/three.min.js"></script>
+  <script defer src="game/vista-image.js"></script>
+  <script defer src="game/rainridge/src/driving.js"></script>
+  <script defer src="game/sim.js"></script>
+  <script defer src="game/apron-architecture.js"></script>
+  <script defer src="game/outdoors.js"></script>
+  <script defer src="game/campaign-scene.js"></script>
+  <script defer src="game/terminal.js"></script>
+  <script defer src="game/fleet.js"></script>
+  <script defer src="game/coachwork.js"></script>
+  <script defer src="game/car-FXX.js"></script>
+  <script defer src="game/car-ONE.js"></script>
+  <script defer src="game/car-WR.js"></script>
+  <script defer src="game/boost-art.js"></script>
+  <script defer src="game/boost-debris.js"></script>
+  <script defer src="game/drive-wake.js"></script>
+  <script defer src="game/boost-signatures.js"></script>
+  <script defer src="game/boost-arc.js"></script>
+  <script defer src="game/boost-volume.js"></script>
+  <script defer src="game/collector-rig.js"></script>
+  <script defer src="game/garage-ui.js"></script>
+  <script defer src="game/suitcase.js"></script>
+  <script defer src="game/card-studio.js"></script>
+  <script defer src="game/view.js"></script>
+  <script defer src="game/audio.js"></script>
+  <script defer src="game/ridge-world.js"></script>
+  <script defer src="game/main.js"></script>
+</head>
+<body data-mode="home">
+  <img id="vista-atlas" hidden alt="">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-wing" viewBox="0 0 32 32"><path fill="currentColor" d="m2 15 22-9 6 1-10 8-1 8-3 2-2-8-7 3z"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z M16 9q3 3 0 6 M19 6q6 6 0 12"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z M16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="i-keys" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></symbol>
+    <symbol id="i-start" viewBox="0 0 24 24"><path d="m9 5 8 7-8 7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+  </svg>
+  <main id="app">
+    <div id="cover" aria-hidden="true"></div>
+    <div id="viewport" aria-label="三维机场赛道"></div>
+    <section id="home" aria-labelledby="game-title">
+      <header class="home-header">
+        <div class="terminal-brand"><span class="mark"><svg><use href="#i-wing"/></svg></span><span>航站楼竞速<small>TERMINAL RACING</small></span></div>
+        <div class="tools">
+          <button type="button" class="tool sound-toggle" aria-label="关闭声音"><svg><use href="#i-sound"/></svg></button>
+          <button type="button" class="tool help-toggle"><svg><use href="#i-keys"/></svg><span>操作指南</span></button>
+        </div>
+      </header>
+      <div class="hero-copy">
+        <div class="gate-tag"><label for="course">选择路线</label><select id="course">
+          <optgroup label="闯关模式" id="stage-options"></optgroup>
+          <optgroup label="自由驾驶">
+          <option value="tour">海岸联程 · 三张地图</option><option value="a7">A7 航站楼 · 单图</option>
+          <option value="apron">夕照机坪 · 单图</option><option value="coast">海湾公路 · 单图</option>
+          <option value="rainridge">雨岭山路 · 无尽</option>
+          </optgroup>
+        </select></div>
+        <div id="ridge-choices" hidden><label for="ridge-variant">山路玩法</label><select id="ridge-variant"><option value="stage">赛段竞速</option><option value="cruise">自由巡航</option></select></div>
+        <h1 id="game-title"><span class="wordmark" lang="en">LAST<br>CALL<span class="title-dot">.</span></span><span class="cn-title">末班登机</span></h1>
+        <div id="career-progress" hidden><div id="career-caption"></div><div id="career-line" aria-hidden="true"></div></div>
+        <p id="course-copy"></p>
+        <button id="start" class="primary"><svg><use href="#i-start"/></svg>开始驾驶<kbd>Enter</kbd></button>
+        <button id="inspect-open" class="text-button">车库与抽奖 <b id="home-tickets"></b></button>
+      </div>
+      <footer class="ticket">
+        <div class="ticket-gate"><span>目的地</span><b id="destination">灯塔码头</b></div>
+        <div><span>赛道长度</span><b id="distance">2.04 km</b></div>
+        <div><span id="record-caption">个人最佳</span><b id="home-best">—</b></div>
+        <div class="ticket-map" aria-hidden="true"><canvas id="route-strip" width="330" height="46"></canvas></div>
+      </footer>
+    </section>
+    <section id="ridge-session" hidden aria-label="雨岭无尽山路"><div id="ridge-loading"><span role="status">正在铺设山路…</span><button class="secondary" id="ridge-cancel">返回航站楼</button></div></section>
+    <section id="inspection" hidden aria-label="赛车车库">
+      <aside class="garage-panel">
+        <div class="garage-head"><button id="inspect-back" class="garage-back">‹ 返回航站楼</button><span id="collection-count"></span></div>
+        <h2>我的车库</h2>
+        <button id="wheel-open" class="garage-pass"><span>拆赛车卡包</span><b id="garage-tickets"></b></button>
+        <div id="collection" aria-label="全部赛车"></div>
+        <p id="garage-storage" hidden>当前浏览器仅在本次会话保存车库。</p>
+      </aside>
+      <div class="garage-car-info"><span id="inspect-code"></span><h3 id="inspect-name"></h3><p id="inspect-type"></p>
+        <p id="inspect-tune"></p>
+        <div class="garage-drive"><button id="inspect-fx" class="secondary">试放特效</button><button id="inspect-equip" class="secondary">设为座驾</button><button id="inspect-start" class="primary">开始驾驶</button></div>
+        <small>拖动或按左右键转动赛车</small>
+      </div>
+    </section>
+    <dialog id="wheel" aria-labelledby="wheel-title">
+      <div class="wheel-head"><div><h2 id="wheel-title">车卡发行室</h2><p id="wheel-balance"></p></div><button id="wheel-close" aria-label="返回车库">×</button></div>
+      <div class="pack-layout">
+        <div id="pack-stage" class="pack-stage">
+          <div class="pack-spot"></div><div class="pack-shadow"></div>
+          <div class="fan-hand" aria-hidden="true"><i></i><i></i></div><div class="foil-flecks" aria-hidden="true"></div>
+          <div class="card-float"><div class="motor-card" id="motor-card" tabindex="-1" role="button" aria-label="赛车收藏卡">
+            <div class="card-flipper"><div class="card-front"><div class="card-scape"></div><div class="card-rules"></div>
+            <div class="card-top"><b id="card-tier"></b><span id="card-count"></span></div>
+            <strong class="card-id" id="card-id"></strong>
+            <div class="fleet-thumb card-art" id="card-art"></div><div class="card-live" id="card-live"></div>
+            <div class="card-caption"><strong id="card-name"></strong><span id="card-type"></span></div>
+            <i class="card-gloss"></i></div><div class="card-back"><i></i><b>LAST<br>CALL.</b><span id="back-serial"></span><i class="card-gloss"></i></div></div>
+          </div></div>
+          <div class="packet" id="packet" aria-hidden="true"><div class="packet-body"><div class="foil-print"></div></div>
+            <div class="packet-strip"><div class="foil-print"></div><span class="tear-label">TEAR HERE　→</span></div>
+            <div class="tear-trace"></div></div>
+          <button id="tear-hit" class="tear-hit" aria-label="沿卡包封边横向撕开，一张券开一包"></button>
+        </div>
+        <div class="wheel-body"><div role="status" aria-live="polite"><h3 id="prize-title">赛车收藏包</h3><p id="prize-copy"></p></div>
+          <div class="wheel-actions"><button id="wheel-draw" class="primary">单抽 · 1 券</button><button id="wheel-ten" class="secondary">十连 · 10 券</button><button id="wheel-skip" class="secondary" hidden>跳过动画</button><button id="prize-drive" class="primary" hidden>换上并发车</button></div>
+          <div id="pack-results" aria-label="本次抽到的赛车" hidden></div>
+          <details id="wheel-rules"><summary>奖池概率与赚券方式</summary><p id="odds"></p><p>新车库送 12 张券，老车库一次补 11 张。限时赛成功完赛得 4 张，雨岭手动驾驶每过一个检查点得 2 张。每抽独立结算，连续两辆重复后下一辆必得新车。十连途中集齐车库会提前结束，只消耗实际开出的张数。</p></details>
+          <button id="pack-history" class="text-button" hidden>查看上次开包</button>
+        </div>
+      </div>
+    </dialog>
+    <section id="hud" hidden aria-label="比赛仪表">
+      <div class="race-brand"><span class="mark"><svg><use href="#i-wing"/></svg></span><span id="route-name">海岸联程</span></div>
+      <div id="timer-wrap"><span id="clock-label">检查点倒计时</span><strong id="timer">35.00</strong></div>
+      <div class="race-tools"><button type="button" class="tool sound-toggle"><svg><use href="#i-sound"/></svg></button><button id="pause" class="tool" aria-label="暂停比赛"><svg><use href="#i-pause"/></svg></button></div>
+      <div id="map-panel"><span id="sector">出发大厅</span><canvas id="map" width="160" height="174" aria-label="前方六十米路况与车辆位置"></canvas><span id="map-distance">距 A7 510 m</span></div>
+      <div id="transfer" hidden role="status"><small id="transfer-leg"></small><strong id="transfer-name"></strong><span id="transfer-time"></span></div>
+      <div id="event" role="status"></div>
+      <div id="gate-status" hidden></div>
+      <div class="speed-panel">
+        <div id="slip" hidden><span id="slip-label">持续漂移</span><b id="slip-metres">0 m</b></div>
+        <div class="speed-line"><b id="speed">0</b><span>km/h</span></div>
+        <div class="energy-title"><span id="energy-label">氮气</span><kbd>Shift</kbd></div>
+        <div class="energy-track"><i id="energy"></i></div>
+        <div id="recovery" hidden><span id="contact-label"></span><div class="recovery-track"><i id="recovery-fill"></i></div></div>
+      </div>
+    </section>
+    <div id="count" hidden aria-live="polite"><small>准备发车</small><b id="count-number">3</b></div>
+    <section id="overlay" hidden aria-label="比赛面板">
+      <div class="panel">
+        <div class="panel-gate"><span class="mark"><svg><use href="#i-wing"/></svg></span><span id="panel-route">海岸联程</span></div>
+        <h2 id="overlay-title"></h2>
+        <p id="overlay-copy"></p>
+        <dl id="stats" hidden></dl>
+        <div id="splits" hidden aria-label="各段用时">
+          <div><span>出发大厅</span><b>—</b><small></small></div><div><span>候机区</span><b>—</b><small></small></div><div><span>登机廊</span><b>—</b><small></small></div>
+        </div>
+        <div id="overlay-actions"><button class="primary" id="main-action"></button><button class="secondary" id="secondary-action"></button></div>
+        <button class="text-button" id="result-wheel" hidden></button>
+        <button class="text-button" id="back-home">返回航站楼</button>
+      </div>
+    </section>
+    <dialog id="help">
+      <div class="dialog-inner"><h2>驾驶指南</h2>
+      <div class="key-list">
+        <div><kbd>W / ↑</kbd><span>油门</span></div><div><kbd>S / ↓</kbd><span>刹车</span></div>
+        <div><kbd>A D / ← →</kbd><span>转向</span></div><div><kbd>空格 + 转向</kbd><span>漂移蓄能</span></div>
+        <div><kbd>Shift</kbd><span>按住释放氮气</span></div><div><kbd>P / Esc</kbd><span>暂停或继续</span></div>
+        <div><kbd>V</kbd><span>切换驾驶视角</span></div><div><kbd>M</kbd><span>开关声音</span></div>
+        <div><kbd>E</kbd><span>出弯小喷</span></div><div><kbd>R</kbd><span>重新发车</span></div>
+      </div><p>按住 W 加速，弯前用 S 收速。入弯按方向和空格漂移，听到提示音或看到「小喷蓄满」，松空格的同时点 E，带着方向也能喷。也可松空格后重新点油门。直道按住 W 和 Shift 喷氮气，松开 Shift 即停。</p><p>左下路况图显示前方 60 米。三角是锥桶，方块是行李箱，横向移动的金色长条是拖车。</p>
+      <p>闯关模式共有六关。第一关只需限时抵达，随后要从青色双桩之间穿过，抵达终点前凑够本关灯门数。看左下路况图提前找门。通关后解锁下一关，已通过的关卡可以重跑。</p>
+      <p>海岸联程全长 2.04 公里。35 秒内通过 A7 加时 50 秒，到达海湾入口再加 55 秒，车速与能量一路保留。</p>
+      <button id="help-close" class="primary">明白了</button></div>
+    </dialog>
+  </main>
+</body>
+</html>

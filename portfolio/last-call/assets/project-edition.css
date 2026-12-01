@@ -1,0 +1,88 @@
+/* Hallmark · theme: brand · genre: editorial · shape: two screening rooms · redesign: full · posture: full-palette · signature: recorded source review and drift replay · v2.0.0 */
+/* Hallmark · dismissed 77 · KnowFlow presents the original film, source screenshot, and implementation. The game contains its playable entry and film, garage and drift replay. Each has its own local footer. */
+/* Hallmark · dismissed 23 · KnowFlow's yellow action is a content-width label. The purple paper surface and the orange game surface are part of the existing brand. */
+/* Hallmark · answered F4 · The KnowFlow film link and the game launch are on different pages. Each round cover control starts the corresponding native video. */
+.site-know .mast,.know-hero {background:var(--color-ink-2);color:var(--color-paper-2)}
+.site-know .mast-in {border-color:var(--color-rule-dark)}
+.site-know .mast :focus-visible,.know-hero .product-copy :focus-visible {outline-color:var(--color-accent)}
+.know-hero .product-copy {container-type:inline-size}
+.know-hero .product-copy h1 {font:italic 400 clamp(4rem,30cqw,10rem)/.93 var(--font-outlier);letter-spacing:-.05em;color:var(--color-accent);white-space:nowrap}
+.know-hero .intro-copy {color:var(--color-mauve)}
+.know-hero .button {background:var(--color-accent);color:var(--color-ink-2)}
+.know-hero .button:hover {background:var(--color-paper-2)}
+.know-screen {min-width:0}
+.know-screen .film-stage {border:var(--rule-hair) solid var(--color-rule-dark)}
+.know-screen .player figcaption {color:var(--color-mauve)}
+.know-screen .chapters {border-color:var(--color-rule-dark)}
+.know-screen .chapter time {color:var(--color-accent)}
+.know-screen :focus-visible {outline-color:var(--color-accent)}
+@media(min-width:52.01rem) {
+  .know-layout {min-height:min(50rem,80svh)}
+}
+.build-area {background:var(--color-paper-3)}
+.build-area .two-col {grid-template-areas:"intro ledger" "art ledger";row-gap:var(--space-lg)}
+.build-area .intro-block {grid-area:intro}
+.build-area .ledger {grid-area:ledger}
+.answer-object {grid-area:art;width:min(100%,18rem);aspect-ratio:2/1;background:var(--color-ink-2)}
+.site-race .mast,.race-hero {background:var(--color-ticket);color:var(--color-ink)}
+.site-race .mast-in {border-color:var(--color-ticket-rule)}
+.race-hero .product-copy h1 {display:inline-block;font:900 clamp(3.75rem,7.05vw,7.8rem)/1.1 var(--font-han);letter-spacing:-.052em;transform:skewX(-7deg);transform-origin:left bottom}
+.race-hero .intro-copy {color:var(--color-ticket-ink)}
+.race-actions .btn {background:var(--color-ink);color:var(--color-paper-2)}
+.race-actions .btn:hover {background:var(--color-ticket-ink)}
+.race-screen {min-width:0}
+.film-title {display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-md);margin-bottom:var(--space-sm)}
+.film-title h2 {font-size:var(--text-title);font-weight:680;white-space:nowrap}
+.film-title>p {font-size:var(--text-xs);max-width:22em;color:var(--color-ticket-ink)}
+.race-screen .film-stage {border:var(--space-2xs) solid var(--color-ink)}
+.race-screen .cover-play {background:var(--color-ticket);color:var(--color-ink)}
+.race-screen .player figcaption,.race-screen .chapters {color:var(--color-ticket-ink)}
+.garage {background:var(--color-paper)}
+.vehicle {min-width:0}
+.vehicle-image {position:relative;overflow:hidden;height:clamp(13rem,23vw,23rem);background:var(--color-paper-2)}
+.vehicle-image .object {transition:transform var(--dur-long) var(--ease-out);transform-origin:50% 48%}
+.vehicle .vehicle-print,.vehicle[data-view=all] .object-kart {display:none}
+.vehicle[data-view=all] .vehicle-print {display:block}
+.vehicle[data-view=case] .object-kart {transform:scale(1.6) translateY(14%)}
+.vehicle[data-view=wheels] .object-kart {transform:scale(1.75) translateY(-25%)}
+.vehicle-tools {display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);margin-top:var(--space-sm)}
+.vehicle-tools>span,.detail-caption {font-size:var(--text-sm);color:var(--color-muted)}
+.vehicle-tools>div {display:flex;gap:var(--space-2xs)}
+.vehicle-tools button,.phase-jumps button {background:transparent;border:0;color:inherit;padding:var(--space-xs) var(--space-sm);min-height:44px;font-size:var(--text-sm)}
+.vehicle-tools button[aria-pressed=true] {color:var(--color-ink);font-weight:700;box-shadow:inset 0 -2px var(--color-ink)}
+.detail-caption {margin-top:var(--space-xs)}
+.drift-area {background:var(--color-paper-3)}
+.drift-heading {margin-bottom:var(--space-xl)}
+.drift-console {display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);background:var(--color-ink);color:var(--color-paper-2)}
+.drift-monitor {align-self:center}
+.drift-monitor img {width:100%}
+.telemetry {display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-md);padding:var(--space-monitor)}
+.telemetry-readout>span,.shuttle label {font-size:var(--text-sm);color:var(--color-mauve)}
+.telemetry-readout p {display:flex;align-items:baseline;gap:var(--space-sm)}
+.telemetry-readout output {color:var(--color-ticket);font-size:clamp(4rem,7.3vw,8rem);line-height:1;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.phase-label {display:flex;justify-content:space-between;gap:var(--space-sm);padding-bottom:var(--space-xs);border-bottom:var(--rule-hair) solid var(--color-rule-dark)}
+.shuttle label {display:block;margin-top:var(--space-xs)}
+.shuttle input {width:100%;height:2rem;accent-color:var(--color-ticket)}
+.phase-jumps {display:flex;flex-wrap:wrap;gap:var(--space-xs)}
+.phase-jumps button {text-decoration:underline;padding-inline:0}
+.phase-jumps button[aria-pressed=true] {font-weight:650;color:var(--color-ticket)}
+.drift-console :focus-visible {outline-color:var(--color-ticket)}
+.drive-guide {margin-top:var(--space-lg);border-block:var(--rule-hair) solid var(--color-rule)}
+.drive-guide summary {font-weight:650;padding:var(--space-md) 0}
+.drive-guide dl {display:flex;flex-wrap:wrap;gap:var(--space-md) var(--space-lg);margin-block:var(--space-md)}
+.drive-guide dd {color:var(--color-muted)}
+@media(max-width:52rem) {
+  .build-area .two-col {grid-template-areas:"intro" "ledger" "art"}
+  .race-layout,.know-layout {gap:var(--space-xl)}
+  .drift-console {grid-template-columns:minmax(0,1fr)}
+  .telemetry {display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);align-items:start}
+}
+@media(max-width:36rem) {
+  .know-hero .product-copy h1 {font-size:clamp(4.4rem,18vw,6rem)}
+  .race-hero .product-copy h1 {font-size:clamp(3.6rem,15vw,5rem)}
+  .film-title {display:grid;gap:var(--space-xs)}
+  .film-title>p {max-width:none}
+  .telemetry-readout p {flex-wrap:wrap;gap:var(--space-2xs)}
+  .telemetry-readout output {font-size:3.5rem}
+  .vehicle-tools button {padding-inline:var(--space-xs)}
+}
