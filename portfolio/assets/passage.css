@@ -1,0 +1,86 @@
+@view-transition {navigation:auto}
+@media(prefers-reduced-motion:no-preference) {
+  :root {
+    --cross:cubic-bezier(.34,0,.17,1);
+    --away:translateX(54%);
+    --cut-small:polygon(50% 0,100% 0,100% 100%,39% 100%);
+    --cut-open:polygon(0 0,100% 0,100% 100%,-12% 100%);
+    --start-clip:var(--cut-small);
+    --end-clip:var(--cut-open);
+  }
+  :root[data-direction=home] {
+    --cut-small:polygon(55% 0,100% 0,100% 100%,45% 100%);
+    --start-clip:var(--cut-open);
+    --end-clip:var(--cut-small);
+  }
+  /* The browser interpolates the actual heading boxes and artwork bounds.
+     A single copy of the type stays sharp throughout the move. */
+  :root[data-pair] .mast :is(h1,.portfolio) {view-transition-name:imprint}
+  :root[data-pair] .gallery .race, :root[data-pair=race] .flight .intro {view-transition-name:runway}
+  :root[data-pair=know] .intro .kinetic {view-transition-name:ribbon}
+  :root[data-pair=know] .know h2, :root[data-pair=race] .race h2, :root[data-pair] .headline h1 {view-transition-name:wordmark}
+  :root[data-pair=know] :is(.know,.headline) p {view-transition-name:category}
+  :root[data-pair=race] .race p {view-transition-name:label}
+  :root[data-pair=race] .race .go {view-transition-name:arrow}
+  :root[data-pair=race] .flight .headline p {view-transition-name:tagline}
+  :root[data-pair=race] .flight .actions {view-transition-name:actions}
+  :root[data-pair=race] .flight .edge {view-transition-name:tools}
+  :root[data-pair=race] .flight .mast nav {view-transition-name:nav}
+  ::view-transition {pointer-events:none}
+  :root[data-pair]::view-transition {background:#f5f6fa}
+  :root[data-pair]::view-transition-group(*) {animation-duration:.64s;animation-timing-function:var(--cross);z-index:3}
+  :root[data-pair]::view-transition-group(root) {z-index:0}
+  :root[data-pair]::view-transition-group(ribbon) {z-index:1}
+  :root[data-pair]::view-transition-group(runway) {z-index:2}
+  :root[data-pair]::view-transition-group(imprint) {z-index:5}
+  :root[data-pair]::view-transition-old(*),
+  :root[data-pair]::view-transition-new(*) {height:100%;width:100%;object-fit:fill;mix-blend-mode:normal}
+  :root[data-pair]::view-transition-old(*) {animation:leave .13s ease both}
+  :root[data-pair]::view-transition-new(*) {animation:arrive .17s .22s ease both}
+  :root[data-pair][data-direction=inside]::view-transition-old(wordmark),
+  :root[data-pair][data-direction=inside]::view-transition-old(category),
+  :root[data-pair][data-direction=home]::view-transition-new(wordmark),
+  :root[data-pair][data-direction=home]::view-transition-new(category) {animation:none;opacity:0}
+  :root[data-pair][data-direction=inside]::view-transition-new(wordmark),
+  :root[data-pair][data-direction=inside]::view-transition-new(category),
+  :root[data-pair][data-direction=home]::view-transition-old(wordmark),
+  :root[data-pair][data-direction=home]::view-transition-old(category) {animation:none;opacity:1}
+  :root[data-pair=know]::view-transition-old(runway){animation:withdraw .66s .055s var(--cross) both}
+  :root[data-pair=know]::view-transition-new(runway){clip-path:var(--cut-small);animation:uncover .58s var(--cross) both}
+  :root[data-pair=know]::view-transition-old(ribbon){animation:leave .145s .02s ease-in both}
+  :root[data-pair=know]::view-transition-new(ribbon){animation:arrive .145s ease-out both}
+  /* Slide the seam and bring both camera positions into registration,
+     keeping the next page's buttons clear of the moving wordmark. */
+  :root[data-pair=race]::view-transition-image-pair(runway) {
+    background:linear-gradient(170deg,#ff672c,#ff873a 51%,#f84c1a);
+    animation:open-runway .64s var(--cross) both;
+  }
+  :root[data-pair=know][data-direction=home]::view-transition-new(root){animation-delay:.41s}
+  :root[data-pair=race][data-direction=home] .race {background:linear-gradient(155deg,#ff692e,#ff8333 45%,#ee4111)}
+  :root[data-pair=race][data-direction=home] .track-art {mask-image:linear-gradient(to right,transparent,black 11%)}
+  :root[data-pair=race][data-direction=inside]::view-transition-new(root),
+  :root[data-pair=race][data-direction=home]::view-transition-old(root){animation:none;opacity:0}
+  :root[data-pair=race][data-direction=inside]::view-transition-old(root){animation:leave .19s ease-in both}
+  :root[data-pair=race][data-direction=home]::view-transition-new(root){animation:arrive .22s .33s ease both}
+  :root[data-pair=race][data-direction=inside]::view-transition-new(*){animation-delay:.32s}
+  :root[data-pair=race]::view-transition-old(runway){animation:leave .115s ease both}
+  :root[data-pair=race][data-direction]::view-transition-new(runway){animation:none}
+  :root[data-pair=race][data-direction=home]::view-transition-new(label),
+  :root[data-pair=race][data-direction=home]::view-transition-new(arrow){animation-delay:.43s}
+  @keyframes leave{to{opacity:0}}
+  @keyframes arrive{from{opacity:0}}
+  @keyframes withdraw{to{transform:var(--away)}}
+  @keyframes uncover{from{transform:var(--away)}}
+  @keyframes open-runway{from{clip-path:var(--start-clip)}to{clip-path:var(--end-clip)}}
+}
+@media(max-aspect-ratio:1/1) {
+ :root,:root[data-direction=home] {
+   --cut-small:polygon(0 57%,100% 49%,100% 100%,0 100%);
+   --cut-open:polygon(0 0,100% -10%,100% 100%,0 100%);
+   --away:translateY(49%);
+ }
+ :root[data-pair=race][data-direction=home] .track-art {mask-image:linear-gradient(to bottom,transparent,black 10%)}
+}
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}

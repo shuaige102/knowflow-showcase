@@ -1,28 +1,173 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="开着一只蓝色四轮行李箱，从航站楼驶上赛道。"><title>末班登机</title><link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/product.css?v=3"><link rel="stylesheet" href="assets/project-edition.css"><script defer src="assets/media.js?v=3"></script><script defer src="assets/interact.js?v=4"></script></head>
-<body class="site-race"><a class="skip" href="#main">跳到主要内容</a>
-<header class="mast" id="top"><div class="wrap mast-in"><a class="brand" href="index.html">末班登机</a><nav aria-label="网站导航"><a href="play/index.html?v=amg100">试玩</a><a href="#film-section">影片</a><a href="#drift">漂移回放</a><a data-back href="../index.html">作品导航</a></nav></div></header>
-<main id="main"><section class="race-hero"><div class="wrap race-layout"><div class="product-copy"><h1>末班登机</h1><p class="tagline">开着行李箱，赶飞机。</p>
-<p class="intro-copy">开局获赠奔驰 AMG ONE 和 100 张抽车券，也可以在车库换上登机箱。</p><div class="race-actions"><a class="btn play-game" href="play/index.html?v=amg100">开始试玩</a>
-<a class="minor watch-race" href="media/last-call.mp4" data-seek="0"><svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17"><path fill="currentColor" d="M5.5 3.5 16.5 10l-11 6.5z"/></svg><span>看 25 秒实机演示</span></a></div></div>
-<section class="race-screen" id="film-section" aria-labelledby="race-film-heading"><div class="film-title"><h2 id="race-film-heading">随它跑一圈。</h2><p>25 秒实机短片，看看航站楼起步、机库漂移和雨岭山路。</p></div>
-<figure class="player" id="demo"><div class="film-stage">
-<video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="assets/kart-film.webp" src="media/last-call.mp4" aria-label="末班登机实机演示"><a href="media/last-call.mp4">打开 MP4</a></video>
-<img class="poster-layer" hidden src="assets/kart-film.webp" width="1280" height="720" alt=""><button class="cover-play" type="button" data-film-cover hidden aria-label="播放末班登机实机演示"><svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17"><path fill="currentColor" d="M5.5 3.5 16.5 10l-11 6.5z"/></svg></button>
-</div><figcaption><span>游戏实录，配有原创配乐与合成音效。</span><time>00:25</time></figcaption><p role="status" id="play-status"></p></figure><nav class="chapters" aria-label="影片章节"><a class="chapter" id="clip-2" data-seek="2" href="media/last-call.mp4#t=2"><time>00:02</time><span>登机箱起步</span></a><a class="chapter" id="clip-10" data-seek="10" href="media/last-call.mp4#t=10"><time>00:10</time><span>机库出弯</span></a><a class="chapter" id="clip-17" data-seek="17" href="media/last-call.mp4#t=17"><time>00:17</time><span>雨岭山路</span></a></nav></section></div></section>
-<section class="garage"><div class="wrap two-col"><div class="intro-block"><h2>四轮登机箱。</h2><p>看整车，也可以放大箱体和车轮。</p></div>
-<div class="vehicle" data-view="all"><div class="vehicle-image"><img class="object vehicle-print" src="assets/circuit-print.webp" width="990" height="660" loading="lazy" alt="蓝色登机箱赛车拖出两道胎痕"><img class="object object-kart" src="assets/kart.webp" srcset="assets/kart-small.webp 600w, assets/kart.webp 1100w" sizes="(max-width:699px) 93vw,48vw" width="1100" height="860"  alt="蓝色行李箱装在四轮赛车底盘上，配有两根排气管"></div>
-<div class="vehicle-tools" hidden><span>查看座驾</span><div role="group" aria-label="座驾细节"><button type="button" data-detail="all" aria-pressed="true">整车</button><button type="button" data-detail="case" aria-pressed="false">箱体</button><button type="button" data-detail="wheels" aria-pressed="false">车轮</button></div></div>
-<p class="detail-caption" aria-live="polite">可选座驾，四轮登机箱。</p></div></div></section>
-<section class="drift-area" id="drift"><div class="wrap"><div class="intro-block drift-heading"><h2>把一次漂移放慢。</h2><p>拖动 04 号机库弯道的实机片段，画面和车速会同步变化。</p></div><div class="drift-console" data-sequence><div class="drift-monitor">
-<img id="drift-frame" width="960" height="540" loading="lazy" src="media/drift/11.webp" alt="红色赛车在机库弯道漂移的实机画面">
-</div><div class="telemetry"><div class="telemetry-readout"><span>车速</span><p><output id="speed-readout">79</output><span>km/h</span></p></div>
-<div class="shuttle"><p class="phase-label"><b id="phase-readout">出弯小喷</b><span><output id="drift-time">1.10</output> s</span></p>
-<div data-shuttle-controls hidden><label for="shuttle">拖动回看弯道</label><input type="range" id="shuttle" min="0" max="25" step="1" value="11">
-<div class="phase-jumps" aria-label="跳至驾驶阶段"><button type="button" data-frame="6">入弯蓄力</button><button type="button" data-frame="11">出弯小喷</button><button type="button" data-frame="19">释放氮气</button></div></div>
-</div></div></div>
-<details class="drive-guide"><summary><span>键盘驾驶指南</span></summary><div><p>选择路线后点「开始驾驶」，倒计时结束后起步。</p>
-<dl><div><dt><kbd>W</kbd> / <kbd>S</kbd></dt><dd>加速 / 刹车</dd></div><div><dt><kbd>A</kbd> / <kbd>D</kbd></dt><dd>向左 / 向右转</dd></div>
-<div><dt><kbd>空格</kbd> + 转向</dt><dd>入弯漂移</dd></div><div><dt><kbd>E</kbd></dt><dd>出弯小喷</dd></div><div><dt><kbd>Shift</kbd> + <kbd>W</kbd></dt><dd>释放氮气</dd></div></dl>
-<a class="underlink" href="play/index.html?v=amg100">进入桌面试玩 <svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true" focusable="false"><path d="M5 12h13m-5.5-5.5L18 12l-5.5 5.5" stroke="currentColor" stroke-width="1.8"/></svg></a></div></details></div></section><script type="application/json" id="drift-data">[{"speed": 100, "phase": "滑行", "elapsed": 0.0}, {"speed": 100, "phase": "滑行", "elapsed": 0.1}, {"speed": 100, "phase": "滑行", "elapsed": 0.2}, {"speed": 100, "phase": "滑行", "elapsed": 0.3}, {"speed": 101, "phase": "滑行", "elapsed": 0.4}, {"speed": 99, "phase": "入弯蓄力", "elapsed": 0.5}, {"speed": 95, "phase": "入弯蓄力", "elapsed": 0.6}, {"speed": 91, "phase": "入弯蓄力", "elapsed": 0.7}, {"speed": 87, "phase": "入弯蓄力", "elapsed": 0.8}, {"speed": 84, "phase": "入弯蓄力", "elapsed": 0.9}, {"speed": 80, "phase": "入弯蓄力", "elapsed": 1.0}, {"speed": 79, "phase": "出弯小喷", "elapsed": 1.1}, {"speed": 89, "phase": "出弯小喷", "elapsed": 1.2}, {"speed": 97, "phase": "出弯小喷", "elapsed": 1.3}, {"speed": 104, "phase": "出弯小喷", "elapsed": 1.4}, {"speed": 109, "phase": "出弯小喷", "elapsed": 1.5}, {"speed": 112, "phase": "入弯蓄力", "elapsed": 1.6}, {"speed": 115, "phase": "释放氮气", "elapsed": 1.7}, {"speed": 119, "phase": "释放氮气", "elapsed": 1.8}, {"speed": 124, "phase": "释放氮气", "elapsed": 1.9}, {"speed": 128, "phase": "释放氮气", "elapsed": 2.0}, {"speed": 133, "phase": "释放氮气", "elapsed": 2.1}, {"speed": 137, "phase": "释放氮气", "elapsed": 2.2}, {"speed": 141, "phase": "释放氮气", "elapsed": 2.3}, {"speed": 146, "phase": "释放氮气", "elapsed": 2.4}, {"speed": 150, "phase": "释放氮气", "elapsed": 2.5}]</script></main><footer><div class="wrap foot"><span>末班登机</span><nav aria-label="页脚导航"><a href="media/last-call-credits.txt">素材署名</a><a href="#top">回到页首</a></nav></div></footer></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ff5c29">
+  <meta name="description" content="末班登机。开着行李箱，赶飞机。浏览器赛车游戏实录与桌面试玩。">
+  <title>末班登机 — Last Call</title>
+  <link rel="canonical" href="https://shuaige102.github.io/knowflow-showcase/portfolio/last-call/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="AI 作品集">
+  <meta property="og:title" content="末班登机 · 机场赛车游戏">
+  <meta property="og:description" content="开着行李箱赶飞机。看 25 秒实机演示，或在电脑浏览器里直接试玩。">
+  <meta property="og:url" content="https://shuaige102.github.io/knowflow-showcase/portfolio/last-call/">
+  <meta property="og:image" content="https://shuaige102.github.io/knowflow-showcase/portfolio/assets/share-last-call.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="末班登机 · 机场赛车游戏">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff5928' d='M0 0h32v32H0z'/%3E%3Cpath d='M4 4h8v8h8V4h8v8h-8v8h8v8h-8v-8h-8v8H4v-8h8v-8H4z'/%3E%3C/svg%3E">
+  <link rel="preload" href="index-han.woff" type="font/woff" as="font" crossorigin>
+  <link rel="preload" href="../assets/instrument-sans.woff" type="font/woff" as="font" crossorigin>
+  <link rel="stylesheet" href="airport.css?v=09cbc2a322">
+  <script src="screening.js?v=82aa6cbbd1" defer></script>
+  <script src="play/game/three.min.js" defer></script>
+  <script src="play/game/fleet.js" defer></script>
+  <script src="play/game/chassis-details.js" defer></script>
+  <script src="play/game/suitcase.js" defer></script>
+  <script src="garage.js?v=d48272a8df" defer></script>
+  <script src="airport.js?v=1599aa4064" defer></script>
+  <link rel="stylesheet" href="../assets/passage.css?v=a9ab5be21b">
+  <script src="../assets/passage.js?v=1e1846ede3"></script>
+</head>
+<body id="top" class="flight">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M4 20 20 4M6 4h14v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H22M13 3l9 9-9 9"/></symbol>
+    <symbol id="flag" viewBox="0 0 42 32"><path fill="currentColor" stroke="none" d="M9 2h10l-3 9H6zm20 0h10l-3 9H26zM16 11h10l-3 9H13zM3 20h10l-3 9H0zm20 0h10l-3 9H20z"/></symbol>
+    <symbol id="pad" viewBox="0 0 28 24"><path d="M7 5h14q3.2.2 4 5l1.4 7.3c.8 4.4-2.5 5.2-5 2.5L18 16H10l-3.4 3.8c-2.5 2.7-5.8 1.9-5-2.5L3 10q.8-4.8 4-5ZM6.5 10.8h5M9 8.3v5"/><circle cx="18.2" cy="12" r="1.25" fill="currentColor" stroke="none"/><circle cx="21" cy="9.2" r="1.25" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="rotate" viewBox="0 0 30 24"><path d="M10 19C4.5 18 1 15.6 1 12.5 1 8 7.2 5 15 5s14 3 14 7.5S22 20 15 20M19 15l-4 5 5 3"/></symbol>
+    <symbol id="keys" viewBox="0 0 26 24"><rect x="1.5" y="4" width="23" height="16" rx="2.5"/><path d="M6 8h.3M10.5 8h.3M15 8h.3M19.5 8h.3M6 12h.3M10.5 12h.3M15 12h.3M19.5 12h.3M8.6 16h8.8"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+  </svg>
+  <a class="skip" href="#film">跳到实机演示</a>
+  <main>
+    <div class="sequence">
+      <div class="pin">
+        <section class="intro" aria-labelledby="headline">
+          <div class="airport-art kinetic" aria-hidden="true">
+            <picture>
+              <source media="(max-aspect-ratio: 2/3)" srcset="cover-portrait.webp?v=4656b14307">
+              <source media="(max-aspect-ratio: 1/1)" srcset="cover-pad.webp?v=7f50e5d159">
+              <source media="(min-aspect-ratio: 19/10)" srcset="cover-wide.webp?v=1200524efb">
+              <img class="still" src="cover.webp?v=1bf259b8d1" alt="" fetchpriority="high">
+            </picture>
+            <canvas></canvas>
+          </div>
+          <header class="mast">
+            <a class="portfolio" href="../index.html" aria-label="返回 AI 作品集"><svg class="mark icon" aria-hidden="true"><use href="#flag"/></svg>AI 作品集</a>
+            <nav aria-label="游戏导航">
+              <button class="guide-link" data-open="guide" hidden><svg class="icon" aria-hidden="true"><use href="#keys"/></svg>驾驶指南</button>
+              <a class="nav-film" href="#film">实机演示</a>
+            </nav>
+          </header>
+          <div class="headline">
+            <h1 id="headline">末班登机</h1>
+            <p>开着行李箱，赶飞机。</p>
+            <div class="actions">
+              <a class="launch" href="play/index.html?v=amg100" target="_blank" rel="noopener" aria-label="开始试玩，在新标签页打开桌面游戏"><svg class="icon" aria-hidden="true"><use href="#pad"/></svg>开始试玩</a>
+              <a class="watch" href="#film">
+                <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M3.7 2a1 1 0 0 1 1.6-.79l10.2 6.9a1.08 1.08 0 0 1 0 1.78L5.3 16.79A1 1 0 0 1 3.7 16Z"/></svg>
+                看演示 <time datetime="PT25S">00:25</time>
+              </a>
+            </div>
+          </div>
+          <div id="turntable" role="slider" tabindex="0" aria-label="旋转登机箱" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-valuetext="默认视角" hidden></div>
+          <div class="edge">
+            <a class="cue" href="#film"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>下滑观看</a>
+            <div class="car-tools" hidden>
+              <button class="spin" type="button" aria-label="旋转座驾 90 度"><svg class="icon" aria-hidden="true"><use href="#rotate"/></svg><span>拖动旋转</span></button>
+              <button class="change-car" type="button" aria-label="切换座驾，查看 AMG ONE"><span>换座驾</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-5-5M21 17H3l5 5"/></svg></button>
+              <span class="sr" id="car-state" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+        <section class="cinema" aria-labelledby="film-name">
+          <div class="reel">
+            <div class="reel-head">
+              <h2 id="film-name" >末班登机</h2>
+              <a class="return" href="#top">返回封面
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M10 19V2M2 10l8-8 8 8"/></svg>
+              </a>
+            </div>
+            <div class="player" role="group" aria-label="影片播放器">
+              <div class="screen">
+                <video width="1920" height="1080" playsinline controls muted preload="none" poster="film.webp" aria-label="末班登机实机演示" data-src="media/last-call.mp4?v=233fb03eb4"></video>
+                <button class="central" type="button" aria-label="播放影片" hidden>
+                  <svg width="29" height="29" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4a1.2 1.2 0 0 1 1.86-1l13 8a1.2 1.2 0 0 1 0 2l-13 8A1.2 1.2 0 0 1 6 20Z"/></svg>
+                </button>
+                <p id="play-status" role="status" hidden></p>
+              </div>
+              <div class="transport" hidden>
+                <button class="play" type="button" aria-label="播放" title="播放">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path class="play-shape" d="M5 4a1.2 1.2 0 0 1 1.86-1l13 8a1.2 1.2 0 0 1 0 2l-13 8A1.2 1.2 0 0 1 5 20Z"/>
+                    <path class="pause-shape" d="M5 3h5v18H5zM14 3h5v18h-5z"/>
+                  </svg>
+                </button>
+                <span class="timestamp">00:00</span>
+                <input class="seek" type="range" min="0" max="25" value="0" step=".05" aria-label="播放进度" aria-valuetext="0 秒">
+                <span class="duration">00:25</span>
+                <button class="volume" type="button" aria-label="打开声音" title="打开声音">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 9h4l5-4v14l-5-4H3z"/>
+                    <path class="off" d="m16 10 5 5m0-5-5 5"/>
+                    <path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10.5 10.5 0 0 1 0 14"/>
+                  </svg>
+                </button>
+                <button class="expand" type="button" aria-label="全屏播放" title="全屏播放">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path class="out" d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>
+                    <path class="in" d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/>
+                  </svg>
+                </button>
+              </div>
+              <noscript><a href="media/last-call.mp4?v=233fb03eb4">打开演示影片</a></noscript>
+            </div>
+          </div>
+        </section>
+      </div>
+      <span id="film" aria-hidden="true"></span>
+    </div>
+    <section class="pit" aria-label="弯道回放和试玩">
+      <div class="pit-inner">
+        <div class="pit-title"><h2>04 号机库</h2><button class="replay-link" data-open="drift" type="button" hidden>逐帧看漂移<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></button></div>
+        <a class="launch" href="play/index.html?v=amg100" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#pad"/></svg>开始试玩</a>
+      </div>
+    </section>
+  </main>
+  <footer class="end">
+    <nav aria-label="作品导航"><a href="../index.html">作品导航</a><a href="media/last-call-credits.txt" target="_blank" rel="noopener">素材署名</a><a href="#top">回到封面</a></nav>
+  </footer>
+  <dialog id="guide" aria-labelledby="drive-caption">
+    <div class="sheet">
+      <div class="bar"><h2 id="drive-caption">驾驶指南</h2><button type="button" class="dismiss" aria-label="关闭驾驶指南"><svg class="icon"><use href="#x"/></svg></button></div>
+      <p>用电脑键盘驾驶。新车库默认出战 AMG ONE，附赠 100 张抽车券。想开蓝色登机箱，先到「车库与抽奖」换车。</p>
+      <dl>
+        <div><dt>加速 / 刹车</dt><dd><kbd>W</kbd><kbd>S</kbd></dd></div>
+        <div><dt>左转 / 右转</dt><dd><kbd>A</kbd><kbd>D</kbd></dd></div>
+        <div><dt>漂移蓄力</dt><dd><kbd>空格</kbd> + 转向</dd></div>
+        <div><dt>出弯小喷</dt><dd><kbd>E</kbd></dd></div>
+        <div><dt>释放氮气</dt><dd><kbd>Shift</kbd> + <kbd>W</kbd></dd></div>
+      </dl>
+      <div class="desk-actions">
+        <button type="button" class="copy-game" hidden>复制试玩链接</button>
+        <a class="launch" href="play/index.html?v=amg100" target="_blank" rel="noopener">打开桌面版<svg class="icon"><use href="#diagonal"/></svg></a>
+      </div>
+      <p class="copy-state" role="status" hidden></p>
+      <input class="game-url" aria-label="电脑试玩链接" type="text" readonly hidden>
+    </div>
+  </dialog>
+  <dialog id="drift" aria-labelledby="drift-caption">
+    <div class="sheet">
+      <div class="bar"><h2 id="drift-caption">机库漂移</h2><button class="dismiss" aria-label="关闭漂移回放"><svg class="icon"><use href="#x"/></svg></button></div>
+      <div class="monitor"><img id="freeze" alt="04 号机库的弯道回放" width="960" height="540"></div>
+      <div class="readout"><strong id="phase"></strong><output id="speed"></output></div>
+      <input aria-label="逐帧回放漂移" type="range" min="0" max="25" value="11" id="shuttle">
+      <div class="jump"><button data-id="6">入弯蓄力</button><button data-id="11">出弯小喷</button><button data-id="19">释放氮气</button></div>
+    </div>
+  </dialog>
+</body>
+</html>

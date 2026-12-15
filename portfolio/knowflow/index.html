@@ -1,18 +1,131 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="观看 67 秒项目实录，通过原始问答截图了解制度引用与检索过程。"><title>KnowFlow 企业知识助手</title><link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/product.css?v=3"><link rel="stylesheet" href="assets/project-edition.css"><script defer src="assets/media.js?v=3"></script><script defer src="assets/interact.js?v=3"></script></head>
-<body class="site-know"><a class="skip" href="#main">跳到主要内容</a>
-<header class="mast" id="top"><div class="wrap mast-in"><a class="brand" href="index.html">KnowFlow</a><nav aria-label="网站导航"><a href="#film-section">演示影片</a><a href="#build">实现</a><a data-back href="../index.html">作品导航</a></nav></div></header>
-<main id="main"><section class="know-hero"><div class="wrap know-layout">
-<div class="product-copy screen-summary"><h1><span lang="en">KnowFlow</span></h1><p class="tagline">问制度，答案有出处。</p>
-<p class="intro-copy">模型获批后，内部数据就能用吗？这段实录展示了 KnowFlow 如何从两份制度里找到依据。</p>
-<div class="actions"><a class="button" data-seek="0" href="media/knowflow.mp4"><svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17"><path fill="currentColor" d="M5.5 3.5 16.5 10l-11 6.5z"/></svg>播放 67 秒演示</a><a class="text-act" href="media/knowflow-source.png">查看原始问答截图 <svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17" fill="none"><path d="m7 4 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
-<section class="know-screen" id="film-section" aria-label="跨制度问答演示影片">
-<figure class="player" id="demo"><div class="film-stage">
-<video id="film" controls playsinline preload="metadata" width="1920" height="1080" poster="assets/answer-film.webp" src="media/knowflow.mp4" aria-label="KnowFlow 项目演示"><a href="media/knowflow.mp4">打开 MP4</a></video>
-<img class="poster-layer" hidden src="assets/answer-film.webp" width="1280" height="720" alt=""><button class="cover-play" type="button" data-film-cover hidden aria-label="播放KnowFlow 项目演示"><svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17"><path fill="currentColor" d="M5.5 3.5 16.5 10l-11 6.5z"/></svg></button>
-</div><figcaption><span>跨制度问答实录，已压缩等待时间。</span><time>01:07</time></figcaption><p role="status" id="play-status"></p></figure><nav class="chapters" aria-label="影片章节"><a class="chapter" id="clip-18" data-seek="18" href="media/knowflow.mp4#t=18"><time>00:18</time><span>核对引用原文</span></a><a class="chapter" id="clip-23" data-seek="23" href="media/knowflow.mp4#t=23"><time>00:23</time><span>追问审批进度</span></a><a class="chapter" id="clip-36" data-seek="36" href="media/knowflow.mp4#t=36"><time>00:36</time><span>回看执行记录</span></a></nav>
-</section></div></section>
-<section class="build-area" id="build"><div class="wrap two-col"><div class="intro-block"><h2>怎样找到依据。</h2><p>我基于开源检索底座，在 AI 辅助下完成了这些部分。</p><a class="text-act" href="https://shuaige102.github.io/knowflow-showcase/">原 KnowFlow 作品页 <svg aria-hidden="true" viewBox="0 0 18 18" width="17" height="17" fill="none"><path d="m7 4 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-<dl class="ledger"><div><dt>混合检索</dt><dd>合并关键词与向量检索结果，再重排候选条款。</dd></div><div><dt>引用定位</dt><dd>将原文绑定到本轮回答，点开引用即可核实。</dd></div><div><dt>请求复盘</dt><dd>用 SQLite 保存多轮会话，记录检索、工具调用和审核过程。</dd></div></dl>
-<div class="answer-object"><img class="object" src="assets/source-book.webp" width="990" height="660" loading="lazy" alt="制度手册在黄绿色书签标记的原文处翻开"></div></div></section></main><footer><div class="wrap foot"><span>KnowFlow</span><nav aria-label="页脚导航"><a href="#top">回到页首</a></nav></div></footer></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6fa">
+  <meta name="description" content="KnowFlow 企业知识助手，67 秒项目演示。">
+  <title>KnowFlow — 企业知识助手</title>
+  <link rel="canonical" href="https://shuaige102.github.io/knowflow-showcase/portfolio/knowflow/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="AI 作品集">
+  <meta property="og:title" content="KnowFlow · 企业知识助手">
+  <meta property="og:description" content="67 秒演示如何从一条制度问答，追溯到两份文件中的原文。">
+  <meta property="og:url" content="https://shuaige102.github.io/knowflow-showcase/portfolio/knowflow/">
+  <meta property="og:image" content="https://shuaige102.github.io/knowflow-showcase/portfolio/assets/share-knowflow.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KnowFlow · 企业知识助手">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../assets/instrument-sans.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="exhibit.css?v=11844b0271">
+  <script defer src="exhibit.js?v=c6ff983785"></script>
+  <script defer src="flow.js?v=93f2f0910f"></script>
+  <link rel="stylesheet" href="../assets/passage.css?v=a9ab5be21b">
+  <script src="../assets/passage.js?v=1e1846ede3"></script>
+</head>
+<body id="top" class="knowflow">
+  <a class="skip" href="#film">跳到项目实录</a>
+  <main>
+    <div class="sequence">
+      <div class="pin">
+        <section class="intro" aria-labelledby="headline">
+          <div class="kinetic" aria-hidden="true">
+            <img class="still" src="flow.webp?v=f30a604eb4" alt="" width="1500" height="1500" fetchpriority="high">
+            <canvas></canvas>
+          </div>
+          <header class="mast">
+            <a class="portfolio" href="../index.html" aria-label="返回 AI 作品集">
+              <svg class="mark" width="38" height="34" viewBox="0 0 40 36" fill="currentColor" aria-hidden="true">
+                <path d="M0 5h10v26H0zM13 5h10L13 18zM13 20 24 5h13L26 18l11 13H24l-11-11z"/>
+              </svg>
+              <span>AI 作品集</span>
+            </a>
+            <a class="next" href="../last-call/index.html" aria-label="下一件作品，末班登机">
+              下一件作品
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M6 4h14v14"/></svg>
+            </a>
+          </header>
+          <div class="headline">
+            <h1 id="headline" lang="en">KnowFlow</h1>
+            <p>企业知识助手</p>
+            <a class="watch" href="#film">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 2.4a.9.9 0 011.36-.79l10.2 6.6a.94.94 0 010 1.58L5.36 16.4A.9.9 0 014 15.6z"/></svg>
+              观看演示 <time datetime="PT67S">01:07</time>
+            </a>
+          </div>
+          <div class="edge">
+            <a class="cue" href="#film">
+              <svg width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v19m-7-7 7 7 7-7"/></svg>
+              下滑观看
+            </a>
+            <button id="motion" type="button" aria-label="暂停动效" aria-pressed="false" hidden>
+              <svg class="pause-icon" width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 3h3v12H4zM11 3h3v12h-3z"/></svg>
+              <svg class="start-icon" width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M5 2v14l11-7z"/></svg>
+            </button>
+          </div>
+        </section>
+        <section class="cinema" aria-labelledby="film-name">
+          <div class="reel">
+            <div class="reel-head">
+              <h2 id="film-name" lang="en">KnowFlow</h2>
+              <a class="return" href="#top">返回封面
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M10 19V2M2 10l8-8 8 8"/></svg>
+              </a>
+            </div>
+            <div class="player" role="group" aria-label="影片播放器">
+              <div class="screen">
+                <video width="1920" height="1080" playsinline controls muted preload="none" poster="answer-film.webp" aria-label="KnowFlow 项目实录" data-src="media/knowflow.mp4?v=09989492e8"></video>
+                <button class="central" type="button" aria-label="播放影片" hidden>
+                  <svg width="29" height="29" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4a1.2 1.2 0 0 1 1.86-1l13 8a1.2 1.2 0 0 1 0 2l-13 8A1.2 1.2 0 0 1 6 20Z"/></svg>
+                </button>
+                <p id="play-status" role="status" hidden></p>
+              </div>
+              <div class="transport" hidden>
+                <button class="play" type="button" aria-label="播放" title="播放">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path class="play-shape" d="M5 4a1.2 1.2 0 0 1 1.86-1l13 8a1.2 1.2 0 0 1 0 2l-13 8A1.2 1.2 0 0 1 5 20Z"/>
+                    <path class="pause-shape" d="M5 3h5v18H5zM14 3h5v18h-5z"/>
+                  </svg>
+                </button>
+                <span class="timestamp">00:00</span>
+                <input class="seek" type="range" min="0" max="67" value="0" step=".05" aria-label="播放进度" aria-valuetext="0 秒">
+                <span class="duration">01:07</span>
+                <button class="volume" type="button" aria-label="打开声音" title="打开声音">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 9h4l5-4v14l-5-4H3z"/>
+                    <path class="off" d="m16 10 5 5m0-5-5 5"/>
+                    <path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10.5 10.5 0 0 1 0 14"/>
+                  </svg>
+                </button>
+                <button class="expand" type="button" aria-label="全屏播放" title="全屏播放">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path class="out" d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>
+                    <path class="in" d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/>
+                  </svg>
+                </button>
+              </div>
+              <noscript><a href="media/knowflow.mp4?v=09989492e8">打开演示影片</a></noscript>
+            </div>
+          </div>
+        </section>
+      </div>
+      <span id="film" aria-hidden="true"></span>
+    </div>
+  </main>
+  <footer class="end">
+    <nav aria-label="作品导航">
+      <a class="back" href="../index.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+        作品导航
+      </a>
+      <a class="next" href="../last-call/index.html">
+        <span>下一件作品</span><strong>末班登机</strong>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20 20 4M6 4h14v14"/></svg>
+      </a>
+    </nav>
+  </footer>
+</body>
+</html>
